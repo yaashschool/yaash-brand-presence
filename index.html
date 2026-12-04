@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAASH Ecosystem</title>
+  <style>
+    :root {
+      --primary-color: #0071CE;
+      --bg-color: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text-color: #333333;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    header h1 {
+      color: var(--primary-color);
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-top: 5px;
+    }
+    .category-section {
+      margin-bottom: 40px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .category-title {
+      font-size: 1.75rem;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .app-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      margin-right: 15px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .app-info h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #222;
+    }
+    .app-description {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+    .badges-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: white;
+      transition: opacity 0.2s;
+    }
+    .badge:hover {
+      opacity: 0.9;
+    }
+    .badge-playstore { background-color: #34A853; }
+    .badge-appstore { background-color: #000000; }
+    .badge-web { background-color: var(--primary-color); }
+    .badge-chrome { background-color: #4285F4; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>YAASH Ecosystem</h1>
+  <p>This World Deserves Better Solutions</p>
+</header>
+
+<div id="dashboard-container"></div>
+
+<script>
+  fetch('apps.json')
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      return response.json();
+    })
+    .then(data => {
+      const container = document.getElementById('dashboard-container');
+      container.innerHTML = '';
+      
+      data.categories.forEach(category => {
+        const section = document.createElement('div');
+        section.className = 'category-section';
+        
+        let appsHtml = '';
+        category.apps.forEach(app => {
+          let badgesHtml = '';
+          const p = app.platforms;
+          
+          if (p.playStore) badgesHtml += `<a href="${p.playStore}" class="badge badge-playstore" target="_blank">Google Play</a>`;
+          if (p.appStore) badgesHtml += `<a href="${p.appStore}" class="badge badge-appstore" target="_blank">App Store</a>`;
+          if (p.web) badgesHtml += `<a href="${p.web}" class="badge badge-web" target="_blank">Web App</a>`;
+          if (p.chrome) badgesHtml += `<a href="${p.chrome}" class="badge badge-chrome" target="_blank">Chrome Extension</a>`;
+
+          appsHtml += `
+            <div class="app-card">
+              <div>
+                <div class="app-header">
+                  <img src="${app.iconUrl}" alt="${app.name}" class="app-icon" onerror="this.src='https://via.placeholder.com/64?text=YAASH'">
+                  <div class="app-info">
+                    <h3>${app.name}</h3>
+                  </div>
+                </div>
+                <p class="app-description">${app.description}</p>
+              </div>
+              <div class="badges-container">
+                ${badgesHtml}
+              </div>
+            </div>
+          `;
+        });
+
+        section.innerHTML = `
+          <h2 class="category-title">${category.name}</h2>
+          <div class="app-grid">${appsHtml}</div>
+        `;
+        container.appendChild(section);
+      });
+    })
+    .catch(error => {
+      console.error('Error loading app data:', error);
+      document.getElementById('dashboard-container').innerHTML = '<p style="text-align:center; color: red;">Failed to load ecosystem data. Please check console.</p>';
+    });
+</script>
+
+</body>
+</html>
