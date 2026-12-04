@@ -1,0 +1,86 @@
+{
+  "lastUpdated": "2026-12-04",
+  "categories": [
+    {
+      "id": "business",
+      "name": "Business & Productivity",
+      "apps": [
+        {
+          "name": "Bluetooth Thermal Printer",
+          "description": "Print receipts and documents via Bluetooth.",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.printer"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/placeholder-printer"
+        },
+        {
+          "name": "Yaash Mart",
+          "description": "Direct to consumer e-commerce platform.",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.mart",
+            "web": "https://mart.yaash.co.in"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/placeholder-mart"
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "name": "Everyday Utilities",
+      "apps": [
+        {
+          "name": "Yaash GPS Camera",
+          "description": "Geotagged photo documentation tool.",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.gpscamera"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/placeholder-gps"
+        },
+        {
+          "name": "QR Studio",
+          "description": "Create custom branded QR codes.",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.qrstudio"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/placeholder-qr"
+        },
+        {
+          "name": "Trust Cam",
+          "description": "Hardware-signed proof capture.",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.trustcam"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/placeholder-trustcam"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Kids & Education",
+      "apps": [
+        {
+          "name": "Kids.Logic.init(365)",
+          "description": "Interactive visual programming for kids.",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.kidslogic"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/placeholder-kidslogic"
+        }
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "name": "Lifestyle & Wellness",
+      "apps": [
+        {
+          "name": "Thirukkural 360",
+          "description": "Cultural education and daily wisdom.",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.thirukkural"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/placeholder-thirukkural"
+        }
+      ]
+    }
+  ]
+}
