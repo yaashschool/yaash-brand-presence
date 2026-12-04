@@ -3,182 +3,566 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YAASH Ecosystem</title>
+  <title>YAASH Ecosystem — Official App & Product Directory</title>
   <style>
     :root {
-      --primary-color: #0071CE;
-      --bg-color: #F8F9FA;
-      --card-bg: #FFFFFF;
-      --text-color: #333333;
+      --primary: #0066CC;
+      --primary-light: #EBF5FF;
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
     }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       margin: 0;
-      padding: 20px;
     }
-    header {
+    .hero {
+      background: radial-gradient(circle at top right, #0088FF 0%, #0052A3 55%, #003366 100%);
+      color: white;
+      padding: 52px 20px 44px;
       text-align: center;
-      margin-bottom: 40px;
     }
-    header h1 {
-      color: var(--primary-color);
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
       margin: 0;
-      font-size: 2.5rem;
+      font-size: 2.6rem;
+      letter-spacing: -0.6px;
     }
-    header p {
-      font-size: 1.2rem;
-      color: #555;
-      margin-top: 5px;
+    .hero p {
+      margin: 10px auto 24px;
+      font-size: 1.08rem;
+      opacity: 0.92;
+      max-width: 640px;
     }
-    .category-section {
-      margin-bottom: 40px;
-      max-width: 1200px;
-      margin-left: auto;
-      margin-right: auto;
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+    }
+    .stat-item strong {
+      font-size: 1.25rem;
+      display: block;
+    }
+    .store-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .store-pill {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.28);
+      transition: all 0.2s;
+    }
+    .store-pill:hover { background: white; color: #0052A3; }
+
+    .controls {
+      max-width: 1240px;
+      margin: -24px auto 30px;
+      padding: 0 20px;
+    }
+    .control-bar {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto 64px;
+      padding: 0 20px;
+    }
+    .category-section { margin-bottom: 48px; }
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
     }
     .category-title {
-      font-size: 1.75rem;
-      color: var(--primary-color);
-      border-bottom: 2px solid var(--primary-color);
-      padding-bottom: 10px;
-      margin-bottom: 20px;
+      font-size: 1.5rem;
+      margin: 0;
     }
+    .category-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 22px;
     }
     .app-card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .app-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
     }
-    .app-header {
+    .app-top {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .app-icon, .svg-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .app-icon { object-fit: cover; }
+    .svg-icon {
       display: flex;
       align-items: center;
-      margin-bottom: 15px;
+      justify-content: center;
+      color: white;
     }
-    .app-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      margin-right: 15px;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    .svg-icon svg { width: 34px; height: 34px; }
+    .milestone-pill {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
     }
-    .app-info h3 {
+    .app-title {
+      margin: 0 0 4px;
+      font-size: 1.16rem;
+      line-height: 1.25;
+    }
+    .app-tagline {
       margin: 0;
-      font-size: 1.25rem;
-      color: #222;
+      font-size: 0.83rem;
+      color: var(--primary);
+      font-weight: 600;
+      line-height: 1.35;
     }
-    .app-description {
-      color: #666;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-      line-height: 1.4;
+    .app-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.52;
+      margin: 0 0 12px;
     }
-    .badges-container {
+    .highlights {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      font-size: 0.82rem;
+      color: #334155;
+    }
+    .highlights li {
+      padding: 3px 0 3px 18px;
+      position: relative;
+    }
+    .highlights li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #059669;
+      font-weight: 700;
+    }
+    .screenshots-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .screenshot-thumb {
+      height: 128px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+    .card-footer {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
     }
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 6px 12px;
-      border-radius: 20px;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
       text-decoration: none;
       color: white;
-      transition: opacity 0.2s;
     }
-    .badge:hover {
-      opacity: 0.9;
+    .badge:hover { opacity: 0.9; }
+    .badge-play { background: #15803D; }
+    .badge-ios { background: #0F172A; }
+    .badge-web { background: #0066CC; }
+    .badge-chrome { background: #2563EB; }
+    .details-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .badge-playstore { background-color: #34A853; }
-    .badge-appstore { background-color: #000000; }
-    .badge-web { background-color: var(--primary-color); }
-    .badge-chrome { background-color: #4285F4; }
+    .details-btn:hover { background: #DBEAFE; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: white;
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.25);
+    }
+    .modal-close {
+      float: right;
+      border: none;
+      background: #F1F5F9;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-shots {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      margin: 18px 0;
+      padding-bottom: 8px;
+    }
+    .modal-shots img {
+      height: 240px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
 
-<header>
+<div class="hero">
+  <span class="hero-badge">Official Brand Directory</span>
   <h1>YAASH Ecosystem</h1>
-  <p>This World Deserves Better Solutions</p>
-</header>
+  <p>This World Deserves Better Software — Privacy-First, Offline-Capable & Ad-Free Tools</p>
+  <div class="stats-strip" id="statsStrip"></div>
+  <div class="store-links">
+    <a href="https://play.google.com/store/apps/dev?id=9021785353050113176" target="_blank" class="store-pill">▶ Google Play Store</a>
+    <a href="https://apps.apple.com/vn/developer/yaash-india/id6797013656" target="_blank" class="store-pill"> Apple App Store</a>
+    <a href="https://yaash.co.in" target="_blank" class="store-pill">🌐 yaash.co.in</a>
+  </div>
+</div>
 
-<div id="dashboard-container"></div>
+<div class="controls">
+  <div class="control-bar">
+    <input type="search" id="searchInput" class="search-input" placeholder="Search 20 live apps, extensions, or features...">
+    <div class="filter-group" id="platformFilters">
+      <button class="filter-btn active" data-platform="all">All</button>
+      <button class="filter-btn" data-platform="playStore">Google Play</button>
+      <button class="filter-btn" data-platform="appStore">App Store</button>
+      <button class="filter-btn" data-platform="web">Web</button>
+      <button class="filter-btn" data-platform="chrome">Chrome</button>
+    </div>
+  </div>
+</div>
+
+<main id="dashboard"></main>
+
+<div class="modal-backdrop" id="appModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card" id="modalContent"></div>
+</div>
 
 <script>
-  fetch('apps.json')
-    .then(response => {
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      return response.json();
-    })
-    .then(data => {
-      const container = document.getElementById('dashboard-container');
-      container.innerHTML = '';
-      
-      data.categories.forEach(category => {
-        const section = document.createElement('div');
-        section.className = 'category-section';
-        
-        let appsHtml = '';
-        category.apps.forEach(app => {
-          let badgesHtml = '';
-          const p = app.platforms;
-          
-          if (p.playStore) badgesHtml += `<a href="${p.playStore}" class="badge badge-playstore" target="_blank">Google Play</a>`;
-          if (p.appStore) badgesHtml += `<a href="${p.appStore}" class="badge badge-appstore" target="_blank">App Store</a>`;
-          if (p.web) badgesHtml += `<a href="${p.web}" class="badge badge-web" target="_blank">Web App</a>`;
-          if (p.chrome) badgesHtml += `<a href="${p.chrome}" class="badge badge-chrome" target="_blank">Chrome Extension</a>`;
+  const ICON_THEMES = {
+    printer:    { bg: 'linear-gradient(135deg,#0284C7,#38BDF8)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>' },
+    biometric:  { bg: 'linear-gradient(135deg,#0D9488,#2DD4BF)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>' },
+    academy:    { bg: 'linear-gradient(135deg,#4F46E5,#818CF8)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>' },
+    promo:      { bg: 'linear-gradient(135deg,#E11D48,#FB7185)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>' },
+    mart:       { bg: 'linear-gradient(135deg,#059669,#34D399)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' },
+    ai:         { bg: 'linear-gradient(135deg,#7C3AED,#A78BFA)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>' },
+    trustcam:   { bg: 'linear-gradient(135deg,#1E293B,#475569)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>' },
+    gps:        { bg: 'linear-gradient(135deg,#EA580C,#FB923C)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' },
+    qr:         { bg: 'linear-gradient(135deg,#0F172A,#334155)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>' },
+    duocam:     { bg: 'linear-gradient(135deg,#DB2777,#F472B6)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>' },
+    pdf:        { bg: 'linear-gradient(135deg,#DC2626,#F87171)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' },
+    automation: { bg: 'linear-gradient(135deg,#2563EB,#60A5FA)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
+    nfc:        { bg: 'linear-gradient(135deg,#0891B2,#22D3EE)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36M9.46 6.21a11.76 11.76 0 0 1 0 11.58M12.91 4.1a15.91 15.91 0 0 1 .01 15.8M16.37 2a20.16 20.16 0 0 1 0 20"/></svg>' },
+    emi:        { bg: 'linear-gradient(135deg,#16A34A,#4ADE80)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>' },
+    kidslogic:  { bg: 'linear-gradient(135deg,#F59E0B,#FCD34D)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+    gates:      { bg: 'linear-gradient(135deg,#6366F1,#A5B4FC)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>' },
+    chess:      { bg: 'linear-gradient(135deg,#334155,#64748B)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 16l-1.447.724a1 1 0 0 0-.553.894V20h12v-2.382a1 1 0 0 0-.553-.894L16 16H8z"/><path d="M9 16V9l-2-3h10l-2 3v7"/><circle cx="12" cy="4" r="2"/></svg>' },
+    kural:      { bg: 'linear-gradient(135deg,#B45309,#F59E0B)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
+    heart:      { bg: 'linear-gradient(135deg,#E11D48,#F43F5E)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' },
+    medicue:    { bg: 'linear-gradient(135deg,#0284C7,#2DD4BF)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>' }
+  };
 
-          appsHtml += `
-            <div class="app-card">
-              <div>
-                <div class="app-header">
-                  <img src="${app.iconUrl}" alt="${app.name}" class="app-icon" onerror="this.src='https://via.placeholder.com/64?text=YAASH'">
-                  <div class="app-info">
-                    <h3>${app.name}</h3>
-                  </div>
-                </div>
-                <p class="app-description">${app.description}</p>
-              </div>
-              <div class="badges-container">
-                ${badgesHtml}
-              </div>
-            </div>
-          `;
-        });
+  let catalog = null;
+  let activePlatform = 'all';
+  let searchQuery = '';
 
-        section.innerHTML = `
-          <h2 class="category-title">${category.name}</h2>
-          <div class="app-grid">${appsHtml}</div>
-        `;
-        container.appendChild(section);
+  function renderIcon(app) {
+    if (app.iconUrl) {
+      return `<img src="${app.iconUrl}" alt="${app.name}" class="app-icon">`;
+    }
+    const theme = ICON_THEMES[app.iconStyle] || ICON_THEMES.automation;
+    return `<div class="svg-icon" style="background:${theme.bg}">${theme.svg}</div>`;
+  }
+
+  function renderBadges(p) {
+    let html = '';
+    if (p.playStore) html += `<a href="${p.playStore}" target="_blank" class="badge badge-play">▶ Google Play</a>`;
+    if (p.appStore) html += `<a href="${p.appStore}" target="_blank" class="badge badge-ios"> App Store</a>`;
+    if (p.web) html += `<a href="${p.web}" target="_blank" class="badge badge-web">🌐 Web App</a>`;
+    if (p.chrome) html += `<a href="${p.chrome}" target="_blank" class="badge badge-chrome">🧩 Chrome</a>`;
+    return html;
+  }
+
+  function openModal(catIdx, appIdx) {
+    const app = catalog.categories[catIdx].apps[appIdx];
+    const shots = (app.screenshots && app.screenshots.length)
+      ? `<div class="modal-shots">${app.screenshots.map(s => `<img src="${s}" alt="${app.name}">`).join('')}</div>`
+      : '';
+    const highlights = (app.highlights || []).map(h => `<li>${h}</li>`).join('');
+
+    document.getElementById('modalContent').innerHTML = `
+      <button class="modal-close" onclick="document.getElementById('appModal').classList.remove('open')">✕</button>
+      <div class="app-top">
+        ${renderIcon(app)}
+        <div>
+          ${app.badgeText ? `<span class="milestone-pill">${app.badgeText}</span>` : ''}
+          <h2 class="app-title" style="font-size:1.45rem">${app.name}</h2>
+          <p class="app-tagline">${app.tagline || ''}</p>
+        </div>
+      </div>
+      ${shots}
+      <p class="app-desc" style="font-size:0.98rem;color:#1E293B">${app.description}</p>
+      ${highlights ? `<ul class="highlights" style="font-size:0.9rem">${highlights}</ul>` : ''}
+      <div class="badges" style="margin-top:18px">${renderBadges(app.platforms)}</div>
+    `;
+    document.getElementById('appModal').classList.add('open');
+  }
+
+  async function hydrateAppStore(categories) {
+    const ids = [];
+    categories.forEach(c => c.apps.forEach(a => { if (a.itunesId) ids.push(a.itunesId); }));
+    if (!ids.length) return;
+    try {
+      const res = await fetch(`https://itunes.apple.com/lookup?id=${ids.join(',')}`);
+      const json = await res.json();
+      const map = {};
+      (json.results || []).forEach(r => { map[String(r.trackId)] = r; });
+      categories.forEach(c => c.apps.forEach(a => {
+        const meta = map[String(a.itunesId)];
+        if (meta) {
+          if (!a.iconUrl) a.iconUrl = meta.artworkUrl512 || meta.artworkUrl100;
+          if ((!a.screenshots || !a.screenshots.length) && meta.screenshotUrls) {
+            a.screenshots = meta.screenshotUrls;
+          }
+        }
+      }));
+    } catch (e) {}
+  }
+
+  function renderStats() {
+    let total = 0, android = 0, ios = 0, web = 0;
+    catalog.categories.forEach(c => c.apps.forEach(a => {
+      total++;
+      if (a.platforms.playStore) android++;
+      if (a.platforms.appStore) ios++;
+      if (a.platforms.web || a.platforms.chrome) web++;
+    }));
+    document.getElementById('statsStrip').innerHTML = `
+      <div class="stat-item"><strong>${total}</strong>Live Products</div>
+      <div class="stat-item"><strong>${android}</strong>Android Apps</div>
+      <div class="stat-item"><strong>${ios}</strong>iOS Apps</div>
+      <div class="stat-item"><strong>${web}</strong>Web & Chrome</div>
+    `;
+  }
+
+  function render() {
+    const root = document.getElementById('dashboard');
+    root.innerHTML = '';
+
+    catalog.categories.forEach((cat, catIdx) => {
+      const items = cat.apps.map((app, appIdx) => ({ app, appIdx })).filter(({ app }) => {
+        const pMatch = activePlatform === 'all' || Boolean(app.platforms[activePlatform]);
+        const q = searchQuery.toLowerCase();
+        const tMatch = !q ||
+          app.name.toLowerCase().includes(q) ||
+          (app.tagline && app.tagline.toLowerCase().includes(q)) ||
+          app.description.toLowerCase().includes(q);
+        return pMatch && tMatch;
       });
-    })
-    .catch(error => {
-      console.error('Error loading app data:', error);
-      document.getElementById('dashboard-container').innerHTML = '<p style="text-align:center; color: red;">Failed to load ecosystem data. Please check console.</p>';
+
+      if (!items.length) return;
+
+      const section = document.createElement('section');
+      section.className = 'category-section';
+
+      const cards = items.map(({ app, appIdx }) => {
+        const shots = (app.screenshots && app.screenshots.length)
+          ? `<div class="screenshots-row">${app.screenshots.map(s => `<img src="${s}" class="screenshot-thumb" loading="lazy" onclick="openModal(${catIdx},${appIdx})">`).join('')}</div>`
+          : '';
+        const highlights = (app.highlights || []).slice(0, 3).map(h => `<li>${h}</li>`).join('');
+
+        return `
+          <article class="app-card">
+            <div>
+              <div class="app-top">
+                ${renderIcon(app)}
+                <div>
+                  ${app.badgeText ? `<span class="milestone-pill">${app.badgeText}</span>` : ''}
+                  <h3 class="app-title">${app.name}</h3>
+                  <p class="app-tagline">${app.tagline || ''}</p>
+                </div>
+              </div>
+              <p class="app-desc">${app.description}</p>
+              ${highlights ? `<ul class="highlights">${highlights}</ul>` : ''}
+              ${shots}
+            </div>
+            <div class="card-footer">
+              <div class="badges">${renderBadges(app.platforms)}</div>
+              <button class="details-btn" onclick="openModal(${catIdx},${appIdx})">Details</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      section.innerHTML = `
+        <div class="category-header">
+          <h2 class="category-title">${cat.name}</h2>
+          <span class="category-count">${items.length} ${items.length === 1 ? 'Product' : 'Products'}</span>
+        </div>
+        <div class="app-grid">${cards}</div>
+      `;
+      root.appendChild(section);
+    });
+  }
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    render();
+  });
+
+  document.querySelectorAll('#platformFilters .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#platformFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activePlatform = btn.dataset.platform;
+      render();
+    });
+  });
+
+  fetch('apps.json')
+    .then(r => r.json())
+    .then(async data => {
+      catalog = data;
+      renderStats();
+      render();
+      await hydrateAppStore(catalog.categories);
+      render();
     });
 </script>
-
 </body>
 </html>
