@@ -507,8 +507,17 @@ function renderFoot(){
   $('foot').innerHTML = `${more.join('')}<p class="brandline">${catalog.logoUrl ? `<img src="${esc(catalog.logoUrl)}" alt="${esc(catalog.brand)}" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt}))">` : `<b>${esc(catalog.brand)}</b>`}<span>${esc(catalog.tagline)}</span></p><p><a href="${esc(catalog.website)}" target="_blank" rel="noopener" style="color:var(--tint)">${esc(catalog.website.replace(/^https?:\/\//, ''))}</a></p>`;
 }
 
+/* from= takes an app id (printer) or its Play package name (com.yaash.printer); both end up as the id */
+function playPackage(a){ const m = JSON.stringify(a).match(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/); return m ? m[1] : ''; }
+function canonicalFrom(v){
+  const k = String(v || '').trim().toLowerCase(); if (!k) return '';
+  for (const s of catalog.suites) for (const a of s.apps) if (a.id.toLowerCase() === k || playPackage(a).toLowerCase() === k) return a.id;
+  return k;
+}
+
 function render(){
   if (!catalog) return;
+  if (cfg.from) cfg.from = canonicalFrom(cfg.from);
   setup();
   const featured = resolveSuite();
   const order = [featured].concat(catalog.suites.filter(s => s !== featured));
