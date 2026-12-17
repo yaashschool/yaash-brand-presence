@@ -1,568 +1,641 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YAASH Ecosystem — Official App & Product Directory</title>
-  <style>
-    :root {
-      --primary: #0066CC;
-      --primary-light: #EBF5FF;
-      --bg: #F3F5F8;
-      --surface: #FFFFFF;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-    }
-    .hero {
-      background: radial-gradient(circle at top right, #0088FF 0%, #0052A3 55%, #003366 100%);
-      color: white;
-      padding: 52px 20px 44px;
-      text-align: center;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.16);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .hero h1 {
-      margin: 0;
-      font-size: 2.6rem;
-      letter-spacing: -0.6px;
-    }
-    .hero p {
-      margin: 10px auto 24px;
-      font-size: 1.08rem;
-      opacity: 0.92;
-      max-width: 640px;
-    }
-    .stats-strip {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 24px;
-      margin-bottom: 24px;
-      font-size: 0.92rem;
-    }
-    .stat-item strong {
-      font-size: 1.25rem;
-      display: block;
-    }
-    .store-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .store-pill {
-      background: rgba(255,255,255,0.15);
-      color: white;
-      text-decoration: none;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border: 1px solid rgba(255,255,255,0.28);
-      transition: all 0.2s;
-    }
-    .store-pill:hover { background: white; color: #0052A3; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B5CD5">
+<title>More apps from Yaash</title>
+<meta name="claude:search" content="A More apps screen for the Yaash family of ad-free Android and iPhone apps, grouped into suites such as Business, Kids and learning, Health and wellness, and Everyday utilities. It opens inside each app with that app's suite shown first, looks like a native Material 3 screen on Android and an iOS screen on iPhone, and spreads into a wide grid in a desktop browser. Similar to an app store developer page or a cross-promotion screen.">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  color-scheme:light;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --accent:#0B5CD5;--accent2:#0AA5C2;
+  --bg:#F6F8FC;--surf:#FFFFFF;--surf2:#EEF2F8;--ink:#0E1726;--ink2:#4A5568;--line:rgba(14,23,38,.10);
+  --tint:#0B5CD5;--tintSoft:#DCE8FF;--onTint:#fff;
+  --safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
+}
+:root[data-scheme=dark]{
+  color-scheme:dark;
+  --bg:#0D1117;--surf:#161B23;--surf2:#1E2530;--ink:#EEF2F7;--ink2:#9AA6B6;--line:rgba(255,255,255,.10);
+  --tint:#7FB2FF;--tintSoft:#1E3355;--onTint:#06203F;
+}
+/* Android: Material 3 tonal palette from the Yaash blue */
+:root[data-os=android]{
+  --font:Roboto,"Google Sans","Noto Sans",system-ui,sans-serif;
+  --bg:#F8F9FF;--surf:#FFFFFF;--surf2:#ECEEF4;--ink:#191C20;--ink2:#43474E;--line:#C3C6CF;
+  --tint:#0061A4;--tintSoft:#D1E4FF;--onTint:#001D36;--chipSel:#D7E3F7;--onChipSel:#101C2B;
+}
+:root[data-os=android][data-scheme=dark]{
+  --bg:#111418;--surf:#1D2024;--surf2:#272A2F;--ink:#E1E2E8;--ink2:#C3C6CF;--line:#43474E;
+  --tint:#9ECAFF;--tintSoft:#00497D;--onTint:#D1E4FF;--chipSel:#3B4858;--onChipSel:#D7E3F7;
+}
+/* iOS: system colours */
+:root[data-os=ios]{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --bg:#F2F2F7;--surf:#FFFFFF;--surf2:rgba(118,118,128,.12);--ink:#000;--ink2:rgba(60,60,67,.6);--line:rgba(60,60,67,.29);
+  --tint:#007AFF;--tintSoft:rgba(118,118,128,.12);--onTint:#007AFF;
+}
+:root[data-os=ios][data-scheme=dark]{
+  --bg:#000;--surf:#1C1C1E;--surf2:rgba(118,118,128,.24);--ink:#fff;--ink2:rgba(235,235,245,.6);--line:rgba(84,84,88,.6);
+  --tint:#0A84FF;--tintSoft:rgba(118,118,128,.24);--onTint:#0A84FF;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-    .controls {
-      max-width: 1240px;
-      margin: -24px auto 30px;
-      padding: 0 20px;
-    }
-    .control-bar {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 14px 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .search-input {
-      flex: 1 1 260px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--primary); }
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: #F8FAFC;
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
+/* ---------- app icon ---------- */
+.ic{--s:48px;width:var(--s);height:var(--s);flex:none;border-radius:calc(var(--s)*.26);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18),0 4px 12px -4px rgba(0,0,0,.25)}
+.ic::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%);pointer-events:none}
+.ic svg{width:52%;height:52%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.ic .si{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#fff}
+.ic.has::after{display:none}
+.rate{display:block;font-size:12px;color:var(--ink2);margin-top:1px}
 
-    main {
-      max-width: 1240px;
-      margin: 0 auto 64px;
-      padding: 0 20px;
-    }
-    .category-section { margin-bottom: 48px; }
-    .category-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 22px;
-    }
-    .category-title {
-      font-size: 1.5rem;
-      margin: 0;
-    }
-    .category-count {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+[data-os=ios] .ic{border-radius:calc(var(--s)*.2237);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
 
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 22px;
-    }
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .app-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
-    }
-    .app-top {
-      display: flex;
-      gap: 15px;
-      align-items: flex-start;
-      margin-bottom: 14px;
-    }
-    .app-icon, .svg-icon {
-      width: 66px;
-      height: 66px;
-      border-radius: 16px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-    }
-    .app-icon { object-fit: cover; }
-    .svg-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-    }
-    .svg-icon svg { width: 34px; height: 34px; }
-    .milestone-pill {
-      display: inline-block;
-      background: #FEF3C7;
-      color: #92400E;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 5px;
-    }
-    .app-title {
-      margin: 0 0 4px;
-      font-size: 1.16rem;
-      line-height: 1.25;
-    }
-    .app-tagline {
-      margin: 0;
-      font-size: 0.83rem;
-      color: var(--primary);
-      font-weight: 600;
-      line-height: 1.35;
-    }
-    .app-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.52;
-      margin: 0 0 12px;
-    }
-    .highlights {
-      margin: 0 0 14px;
-      padding: 0;
-      list-style: none;
-      font-size: 0.82rem;
-      color: #334155;
-    }
-    .highlights li {
-      padding: 3px 0 3px 18px;
-      position: relative;
-    }
-    .highlights li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #059669;
-      font-weight: 700;
-    }
-    .screenshots-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-    }
-    .screenshot-thumb {
-      height: 128px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: zoom-in;
-      flex-shrink: 0;
-    }
-    .card-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      color: white;
-    }
-    .badge:hover { opacity: 0.9; }
-    .badge-play { background: #15803D; }
-    .badge-ios { background: #0F172A; }
-    .badge-web { background: #0066CC; }
-    .badge-chrome { background: #2563EB; }
-    .details-btn {
-      background: var(--primary-light);
-      color: var(--primary);
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .details-btn:hover { background: #DBEAFE; }
+/* ---------- top bar (mobile) ---------- */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:calc(var(--safeT) + 8px) 8px 8px;min-height:calc(var(--safeT) + 64px);background:var(--bg);transition:background .2s,box-shadow .2s}
+.bar h1{margin:0;font-size:22px;font-weight:400;padding:0 8px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .back{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.bar .back svg{width:24px;height:24px}
+.scrolled .bar{background:var(--surf2)}
+[data-os=ios] .bar{min-height:calc(var(--safeT) + 44px);padding:calc(var(--safeT) + 0px) 8px 0;background:transparent;justify-content:center}
+[data-os=ios] .bar h1{position:absolute;left:0;right:0;text-align:center;font-size:17px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+[data-os=ios] .bar .back{width:auto;height:44px;border-radius:0;color:var(--tint);display:flex;align-items:center;gap:2px;font-size:17px;position:relative;z-index:1;margin-right:auto}
+[data-os=ios] .bar .back svg{width:13px;height:21px}
+[data-os=ios].scrolled .bar{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 0 var(--line)}
+[data-os=ios].scrolled .bar h1{opacity:1}
+.ltitle{display:none}
+[data-os=ios] .ltitle{display:block;margin:2px 20px 10px;font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px}
 
-    /* Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: white;
-      border-radius: 20px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 28px;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.25);
-    }
-    .modal-close {
-      float: right;
-      border: none;
-      background: #F1F5F9;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-    .modal-shots {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      margin: 18px 0;
-      padding-bottom: 8px;
-    }
-    .modal-shots img {
-      height: 240px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-  </style>
+/* ---------- hero ---------- */
+.hero{margin:4px 16px 0;border-radius:28px;color:#fff;padding:22px 0 20px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--h1),var(--h2))}
+[data-os=ios] .hero{border-radius:22px;margin:0 16px}
+.hero::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.32),rgba(255,255,255,0) 65%);animation:drift 14s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 0% 100%,rgba(255,255,255,.14),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+@keyframes drift{to{transform:translate(-60px,40px) scale(1.15)}}
+.hero .hd{position:relative;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.eyebrow{font-size:13px;font-weight:600;opacity:.9;display:flex;align-items:center;gap:6px}
+.eyebrow svg{width:16px;height:16px}
+.hero h2{margin:6px 0 4px;font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.3px}
+[data-os=android] .hero h2{font-weight:500;letter-spacing:0}
+.hero p{margin:0;font-size:15px;opacity:.92}
+.fan{position:relative;width:132px;height:122px;margin-top:2px}
+.fan .ic{--s:80px;position:absolute;border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.fan .ic:nth-child(1){right:50px;top:30px;transform:rotate(-12deg)}
+.fan .ic:nth-child(2){right:0;top:0;transform:rotate(8deg);z-index:1}
+.fan .ic:nth-child(3){right:18px;top:52px;transform:rotate(-2deg);z-index:2;--s:68px}
+.rail{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 20px 2px;scroll-padding:0 20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tile{scroll-snap-align:start;flex:0 0 min(74%,280px);background:var(--surf);color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-align:left;box-shadow:0 18px 36px -16px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.tile:active{transform:scale(.97)}
+[data-os=ios] .tile{border-radius:18px}
+.tile .art{height:176px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--c1) 85%,#fff),var(--c0))}
+.tile .art .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.tile .art .shot+.glyph{display:none}
+.tile .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.25))}
+.tile .glyph{position:absolute;width:200px;height:200px;right:-46px;bottom:-62px;color:#fff;opacity:.16;transform:rotate(-14deg)}
+.tile .glyph svg{width:100%;height:100%}
+.tile .art .ic{--s:108px;z-index:1;border:2px solid rgba(255,255,255,.45);box-shadow:0 16px 32px -10px rgba(0,0,0,.55)}
+.glass{position:absolute;left:12px;top:12px;z-index:2;font-size:11.5px;font-weight:600;color:#fff;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tile .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
+.tile b{display:block;font-size:16.5px;font-weight:600;line-height:1.25}
+[data-os=android] .tile b{font-weight:500}
+.tile .sn{margin-top:2px}
+.tile small{font-size:13.5px;color:var(--ink2);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .ft{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tile .rate{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.facts span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.18)}
+[data-os=ios] .btn-w{font-weight:700;font-size:15px;height:30px;padding:0 18px;border-radius:15px}
+.hero .soon{position:relative;margin:16px 20px 0;opacity:.9}
+.self{margin:14px 20px 0;position:relative;font-size:13px;display:flex;align-items:center;gap:8px;opacity:.95}
+.self .ic{--s:30px;border-radius:8px;box-shadow:none}
+
+/* ---------- suite chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 16px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;padding:0 16px;border-radius:8px;border:1px solid var(--line);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);transition:background .15s,color .15s,border-color .15s}
+.chip svg{width:18px;height:18px;display:none}
+.chip[aria-pressed=true]{background:var(--chipSel,var(--tint));color:var(--onChipSel,#fff);border-color:transparent;padding-left:8px}
+.chip[aria-pressed=true] svg{display:block}
+[data-os=ios] .chip{border:0;background:var(--surf);border-radius:16px;font-weight:500;color:var(--ink);font-size:15px}
+[data-os=ios] .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);padding-left:16px}
+[data-os=ios] .chip[aria-pressed=true] svg{display:none}
+
+/* ---------- lists ---------- */
+.sec{margin:18px 16px 0}
+.sec h3{margin:0 4px 8px;font-size:14px;font-weight:500;color:var(--tint);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec h3 span{color:var(--ink2);font-weight:400;font-size:13px;margin-left:auto}
+.sec h3 em{font-style:normal}
+.sic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none;align-self:center}
+.sic svg{width:15px;height:15px}
+.sec h3{justify-content:flex-start;align-items:center;gap:10px}
+.top .sic{display:none}
+.hd2{display:flex;gap:16px;align-items:center;flex:1}
+.sn{display:block;font-size:13px;font-weight:500;color:var(--tint);line-height:1.3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsc{display:none}
+.row{animation:up .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*35ms)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.grp{background:var(--surf);border-radius:24px;overflow:hidden}
+.row{display:flex;align-items:center;gap:16px;padding:12px 16px;min-height:76px;position:relative;width:100%;text-align:left}
+.row+.row{border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.row .tx{flex:1}
+.row b{display:block;font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{display:block;font-size:13.5px;color:var(--ink2);line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:11px;font-weight:600;color:var(--tint);margin-top:2px;display:block}
+.get{flex:none;height:40px;padding:0 18px;border-radius:20px;background:var(--tintSoft);color:var(--onTint);font-size:14px;font-weight:500;display:inline-flex;align-items:center;position:relative;overflow:hidden}
+[data-os=ios] .sec h3{margin:0 16px 8px;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.35px}
+[data-os=android] .sec h3{font-size:16px;color:var(--ink);font-weight:500}
+[data-os=android] .grp{box-shadow:0 1px 2px rgba(0,0,0,.06)}
+[data-os=ios] .sec h3 span{font-size:15px}
+[data-os=ios] .grp{border-radius:12px}
+[data-os=ios] .row{gap:14px;padding:10px 16px;min-height:84px}
+[data-os=ios] .row .ic{--s:60px}
+[data-os=ios] .row+.row{border-top:0}
+[data-os=ios] .row+.row::before{content:"";position:absolute;top:0;left:90px;right:0;height:.5px;background:var(--line)}
+[data-os=ios] .row b{font-size:17px;font-weight:400;letter-spacing:-.4px}
+[data-os=ios] .row small{font-size:13px}
+[data-os=ios] .sn{color:var(--ink2);font-weight:400}
+[data-os=ios] .row:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+[data-os=ios] .get{height:30px;padding:0 20px;border-radius:15px;font-size:15px;font-weight:700}
+[data-os=ios] .pill{color:var(--ink2);font-weight:500}
+
+/* ---------- promise + footer ---------- */
+.promise{margin:24px 16px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.promise div{background:var(--surf);border-radius:20px;padding:14px 10px;text-align:center;font-size:12.5px;color:var(--ink2);line-height:1.3}
+.promise svg{width:24px;height:24px;color:var(--tint);display:block;margin:0 auto 6px}
+.promise b{display:block;color:var(--ink);font-size:13.5px;font-weight:600}
+[data-os=ios] .promise div{border-radius:12px}
+.foot{margin:28px 16px 0;padding:8px 4px calc(var(--safeB) + 40px);text-align:center;color:var(--ink2);font-size:15px;line-height:1.45}
+.foot .more{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;white-space:nowrap;border-radius:24px;border:1px solid var(--line);color:var(--tint);font-weight:500;font-size:14px;margin-bottom:16px}
+.foot .more svg{width:20px;height:20px;flex:none;display:block}
+[data-os=ios] .foot .more{border:0;background:var(--surf);border-radius:12px;font-size:17px;font-weight:400}
+.foot p{margin:6px 0}
+.foot .brandline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;color:var(--ink);font-weight:500}
+.foot .brandline img{height:1.25em;width:auto;display:block}
+[data-scheme=dark] .foot .brandline img{filter:brightness(1.35)}
+.empty{margin:40px 24px;text-align:center;color:var(--ink2)}
+.empty button{margin-top:12px;color:var(--tint);font-weight:600}
+
+/* ---------- ripple (android) ---------- */
+.rp{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.14;transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+
+/* ---------- details sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:var(--surf);border-radius:28px 28px 0 0;padding:10px 20px calc(var(--safeB) + 24px);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+:root[data-os=android] .sheet{background:var(--surf2)}
+.sheet.on{transform:none}
+.grab{width:32px;height:4px;border-radius:2px;background:var(--ink2);opacity:.4;margin:4px auto 16px}
+[data-os=ios] .sheet{border-radius:14px 14px 0 0}
+[data-os=ios] .grab{width:36px;height:5px;border-radius:3px;margin-top:0}
+.sh-top{display:flex;gap:16px;align-items:center}
+.sh-top .ic{--s:80px}
+.sh-top h4{margin:0;font-size:22px;line-height:1.2;font-weight:500}
+[data-os=ios] .sh-top h4{font-weight:700}
+.sh-top p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.sh-cta{display:flex;align-items:center;justify-content:center;height:48px;border-radius:24px;background:var(--tint);color:var(--bg);font-weight:600;font-size:15px;margin:18px 0 4px;width:100%}
+[data-os=android] .sh-cta{color:#fff}
+[data-os=android][data-scheme=dark] .sh-cta{color:#003258}
+[data-os=ios] .sh-cta{border-radius:12px;height:50px;font-size:17px;color:#fff}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -20px 0;padding:0 20px;scrollbar-width:none}
+.shots img{height:300px;width:auto;border-radius:16px;scroll-snap-align:start;flex:none;border:1px solid var(--line)}
+.sheet .desc{font-size:15px;line-height:1.55;margin:16px 0 0}
+.hl{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.hl li{display:flex;gap:10px;font-size:14.5px;line-height:1.4}
+.hl svg{width:20px;height:20px;flex:none;color:var(--tint)}
+.close{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--tintSoft);display:none;place-items:center;color:var(--ink2)}
+.close svg{width:14px;height:14px}
+[data-os=ios] .close{display:grid}
+
+/* ---------- desktop / large screens ---------- */
+:root[data-form=desktop]{--bg:#F5F7FB}
+:root[data-form=desktop][data-scheme=dark]{--bg:#0B0F15}
+[data-form=desktop] .bar,[data-form=desktop] .ltitle{display:none}
+.dnav{display:none}
+[data-form=desktop] .dnav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;padding:20px 32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0B5CD5,#0AA5C2);display:grid;place-items:center;color:#fff;font-style:normal;font-size:17px}
+.dnav nav{display:flex;gap:6px;flex-wrap:wrap}
+.dnav nav a{padding:9px 16px;border-radius:20px;font-size:14px;font-weight:600;color:var(--ink2)}
+.dnav nav a:hover{background:var(--surf2);color:var(--ink)}
+[data-form=desktop] main{max-width:1240px;margin:0 auto;padding:0 32px}
+[data-form=desktop] .hero{margin:8px 0 0;border-radius:32px;padding:44px 0 36px}
+[data-form=desktop] .hero .hd{padding:0 44px;grid-template-columns:minmax(0,1fr) 300px}
+[data-form=desktop] .hero h2{font-size:48px;line-height:1.05;letter-spacing:-1px;font-weight:700;max-width:16ch}
+[data-form=desktop] .hero p{font-size:18px;max-width:52ch}
+[data-form=desktop] .eyebrow{font-size:15px}
+[data-form=desktop] .fan{width:300px;height:230px}
+[data-form=desktop] .fan .ic{--s:148px;border-width:3px}
+[data-form=desktop] .fan .ic:nth-child(1){right:122px;top:60px}
+[data-form=desktop] .fan .ic:nth-child(3){right:52px;top:96px;--s:124px}
+[data-form=desktop] .rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding:32px 44px 0}
+[data-form=desktop] .tile{border-radius:24px}
+[data-form=desktop] .tile:hover{transform:translateY(-4px)}
+[data-form=desktop] .tile .art{height:210px}
+[data-form=desktop] .tile .art .ic{--s:124px}
+[data-form=desktop] .self{margin:22px 44px 0}
+[data-form=desktop] .chips{display:none}
+[data-form=desktop] .sec{margin:52px 0 0}
+[data-form=desktop] .sec h3{font-size:28px;font-weight:700;color:var(--ink);margin:0 0 18px;letter-spacing:-.4px}
+[data-form=desktop] .sec h3 span{font-size:15px}
+[data-form=desktop] .grp{background:none;border-radius:0;overflow:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+[data-form=desktop] .row{background:var(--surf);border-radius:22px;padding:22px;flex-direction:column;align-items:stretch;gap:14px;min-height:0;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+[data-form=desktop] .row+.row{border-top:1px solid var(--line)}
+[data-form=desktop] .row+.row::before{display:none}
+[data-form=desktop] .row:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(14,23,38,.28)}
+[data-form=desktop] .row .ic{--s:64px}
+[data-form=desktop] .row b{font-size:18px;font-weight:650;white-space:normal}
+[data-form=desktop] .row .hd2 small{display:none}
+[data-form=desktop] .dsc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;color:var(--ink2);line-height:1.45}
+[data-form=desktop] .row .hd2{display:flex;gap:14px;align-items:center;flex:none}
+[data-form=desktop] .row .stores{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.stores{display:none}
+.thumbs{display:flex;gap:8px;height:150px;overflow:hidden;border-radius:12px}
+.thumbs img{height:100%;width:auto;border-radius:10px;border:1px solid var(--line)}
+.store{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600}
+.store svg{width:16px;height:16px}
+.store.alt{background:var(--surf2);color:var(--ink)}
+[data-form=desktop] .row .get{display:none}
+[data-form=desktop] .promise{margin:64px 0 0;gap:20px}
+[data-form=desktop] .promise div{padding:28px;font-size:15px;text-align:left;border-radius:24px}
+[data-form=desktop] .promise svg{margin:0 0 10px;width:30px;height:30px}
+[data-form=desktop] .promise b{font-size:18px}
+[data-form=desktop] .foot{margin:40px 0 0;padding-bottom:48px}
+[data-form=desktop] .foot .more{display:inline-flex;padding:0 22px;margin:0 6px 16px}
+[data-form=desktop] .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(640px,92vw);max-height:86vh;border-radius:28px;padding:28px 32px 32px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
+[data-form=desktop] .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+[data-form=desktop] .grab{display:none}
+[data-form=desktop] .close{display:grid}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-
-<div class="hero">
-  <span class="hero-badge">Official Brand Directory</span>
-  <h1>YAASH Ecosystem</h1>
-  <p>This World Deserves Better Software — Privacy-First, Offline-Capable & Ad-Free Tools</p>
-  <div class="stats-strip" id="statsStrip"></div>
-  <div class="store-links">
-    <a href="https://play.google.com/store/apps/dev?id=9021785353050113176" target="_blank" class="store-pill">▶ Google Play Store</a>
-    <a href="https://apps.apple.com/vn/developer/yaash-india/id6797013656" target="_blank" class="store-pill"> Apple App Store</a>
-    <a href="https://yaash.co.in" target="_blank" class="store-pill">🌐 yaash.co.in</a>
-  </div>
-</div>
-
-<div class="controls">
-  <div class="control-bar">
-    <input type="search" id="searchInput" class="search-input" placeholder="Search 20 live apps, extensions, or features...">
-    <div class="filter-group" id="platformFilters">
-      <button class="filter-btn active" data-platform="all">All</button>
-      <button class="filter-btn" data-platform="playStore">Google Play</button>
-      <button class="filter-btn" data-platform="appStore">App Store</button>
-      <button class="filter-btn" data-platform="web">Web</button>
-      <button class="filter-btn" data-platform="chrome">Chrome</button>
-    </div>
-  </div>
-</div>
-
-<main id="dashboard"></main>
-
-<div class="modal-backdrop" id="appModal" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="modal-card" id="modalContent"></div>
-</div>
+<header class="dnav"><a class="brand" href="https://yaash.co.in" target="_blank" rel="noopener"><i>Y</i>YAASH</a><nav id="dnav"></nav></header>
+<header class="bar" id="bar">
+  <button class="back" id="back" hidden aria-label="Back"></button>
+  <h1 id="title">More from Yaash</h1>
+</header>
+<main id="main">
+  <div class="ltitle">More from Yaash</div>
+  <section class="hero" id="hero" aria-label="Picked for you"></section>
+  <div class="chips" id="chips" role="toolbar" aria-label="Suites"></div>
+  <div id="list"></div>
+  <div class="promise" id="promise"></div>
+  <footer class="foot" id="foot"></footer>
+</main>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden></div>
 
 <script>
-  const ICON_THEMES = {
-    printer:    { bg: 'linear-gradient(135deg,#0284C7,#38BDF8)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>' },
-    biometric:  { bg: 'linear-gradient(135deg,#0D9488,#2DD4BF)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>' },
-    academy:    { bg: 'linear-gradient(135deg,#4F46E5,#818CF8)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>' },
-    promo:      { bg: 'linear-gradient(135deg,#E11D48,#FB7185)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>' },
-    mart:       { bg: 'linear-gradient(135deg,#059669,#34D399)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' },
-    ai:         { bg: 'linear-gradient(135deg,#7C3AED,#A78BFA)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>' },
-    trustcam:   { bg: 'linear-gradient(135deg,#1E293B,#475569)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>' },
-    gps:        { bg: 'linear-gradient(135deg,#EA580C,#FB923C)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' },
-    qr:         { bg: 'linear-gradient(135deg,#0F172A,#334155)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>' },
-    duocam:     { bg: 'linear-gradient(135deg,#DB2777,#F472B6)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>' },
-    pdf:        { bg: 'linear-gradient(135deg,#DC2626,#F87171)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' },
-    automation: { bg: 'linear-gradient(135deg,#2563EB,#60A5FA)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
-    nfc:        { bg: 'linear-gradient(135deg,#0891B2,#22D3EE)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36M9.46 6.21a11.76 11.76 0 0 1 0 11.58M12.91 4.1a15.91 15.91 0 0 1 .01 15.8M16.37 2a20.16 20.16 0 0 1 0 20"/></svg>' },
-    emi:        { bg: 'linear-gradient(135deg,#16A34A,#4ADE80)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>' },
-    kidslogic:  { bg: 'linear-gradient(135deg,#F59E0B,#FCD34D)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
-    gates:      { bg: 'linear-gradient(135deg,#6366F1,#A5B4FC)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>' },
-    chess:      { bg: 'linear-gradient(135deg,#334155,#64748B)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 16l-1.447.724a1 1 0 0 0-.553.894V20h12v-2.382a1 1 0 0 0-.553-.894L16 16H8z"/><path d="M9 16V9l-2-3h10l-2 3v7"/><circle cx="12" cy="4" r="2"/></svg>' },
-    kural:      { bg: 'linear-gradient(135deg,#B45309,#F59E0B)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
-    heart:      { bg: 'linear-gradient(135deg,#E11D48,#F43F5E)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' },
-    medicue:    { bg: 'linear-gradient(135deg,#0284C7,#2DD4BF)', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>' }
-  };
+{
+/* ================= icons ================= */
+const G = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICONS = {
+  printer:['#0369A1','#38BDF8','<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'],
+  biometric:['#0F766E','#2DD4BF','<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/>'],
+  academy:['#4338CA','#818CF8','<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'],
+  promo:['#BE123C','#FB7185','<polygon points="6 3 20 12 6 21 6 3"/>'],
+  mart:['#047857','#34D399','<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>'],
+  ai:['#1D4ED8','#22D3EE','<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'],
+  trustcam:['#1E293B','#64748B','<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'],
+  gps:['#C2410C','#FB923C','<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'],
+  qr:['#0F172A','#475569','<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/>'],
+  duocam:['#BE185D','#F472B6','<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>'],
+  pdf:['#B91C1C','#F87171','<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 18h4"/>'],
+  automation:['#1D4ED8','#60A5FA','<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'],
+  nfc:['#0E7490','#22D3EE','<path d="M6 8.32a7.43 7.43 0 0 1 0 7.36M9.46 6.21a11.76 11.76 0 0 1 0 11.58M12.91 4.1a15.91 15.91 0 0 1 .01 15.8M16.37 2a20.16 20.16 0 0 1 0 20"/>'],
+  emi:['#15803D','#4ADE80','<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h2M14 12h2M8 16h2M14 16h2"/>'],
+  kidslogic:['#D97706','#FCD34D','<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'],
+  gates:['#4F46E5','#A5B4FC','<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>'],
+  chess:['#334155','#94A3B8','<path d="M8 16l-1.447.724a1 1 0 0 0-.553.894V20h12v-2.382a1 1 0 0 0-.553-.894L16 16H8z"/><path d="M9 16V9l-2-3h10l-2 3v7"/><circle cx="12" cy="4" r="2"/>'],
+  kural:['#92400E','#F59E0B','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
+  heart:['#BE123C','#FB7185','<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>'],
+  medicue:['#0369A1','#2DD4BF','<path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/>']
+};
+const UI = {
+  back: G('<path d="M19 12H5M12 19l-7-7 7-7"/>'),
+  iosBack: '<svg viewBox="0 0 13 21"><path d="M11 2L2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check: G('<path d="M20 6L9 17l-5-5"/>'),
+  close: G('<path d="M18 6L6 18M6 6l12 12"/>'),
+  noads: G('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'),
+  offline: G('<path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/>'),
+  lock: G('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  sparkle: G('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>'),
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l10-9.5z" opacity=".85"/><path d="M14 12l3.5 3.3 3.3-1.9c1-.6 1-2.2 0-2.8L17.5 8.7z"/></svg>',
+  apple: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>',
+  web: G('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>'),
+  chrome: G('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M21.17 8H12M3.95 6.06L8.54 14M10.88 21.94L15.46 14"/>')
+};
+const SUITE_COLORS = {
+  business:['#0A4FC4','#0AA5C2'], kids:['#E0730B','#F5B40B'], wellness:['#0B7F6E','#2FB37E'], utilities:['#2B3A55','#3B6FD8']
+};
 
-  let catalog = null;
-  let activePlatform = 'all';
-  let searchQuery = '';
+/* ================= helpers ================= */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const CACHE_KEY = 'yaash.moreapps.catalog.v2', ITUNES_KEY = 'yaash.moreapps.itunes.v1';
 
-  function renderIcon(app) {
-    if (app.iconUrl) {
-      return `<img src="${app.iconUrl}" alt="${app.name}" class="app-icon">`;
-    }
-    const theme = ICON_THEMES[app.iconStyle] || ICON_THEMES.automation;
-    return `<div class="svg-icon" style="background:${theme.bg}">${theme.svg}</div>`;
-  }
+/* ================= parameters =================
+   ?suite=business      suite shown first (always honoured; aliases allowed)
+   &from=printer        the calling app's id: hidden from the list, and its suite is used when suite is missing
+   &platform=android|ios   force the native look (the apps pass this; browsers are detected)
+   &theme=light|dark    match the app's theme (default: follows the phone)
+   &back=1              show a back button that asks the app to close the screen
+   &layout=mobile|desktop  force a layout (default: wide screens get the desktop grid)
+*/
+const P = new URLSearchParams(location.search);
+const cfg = Object.assign({}, Object.fromEntries(P), window.YAASH_PARAMS || {});
 
-  function renderBadges(p) {
-    let html = '';
-    if (p.playStore) html += `<a href="${p.playStore}" target="_blank" class="badge badge-play">▶ Google Play</a>`;
-    if (p.appStore) html += `<a href="${p.appStore}" target="_blank" class="badge badge-ios"> App Store</a>`;
-    if (p.web) html += `<a href="${p.web}" target="_blank" class="badge badge-web">🌐 Web App</a>`;
-    if (p.chrome) html += `<a href="${p.chrome}" target="_blank" class="badge badge-chrome">🧩 Chrome</a>`;
-    return html;
-  }
+const ua = navigator.userAgent || '';
+const uaIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const uaMobile = uaIOS || /Android|Mobi/i.test(ua);
+const inApp = !!(window.YaashBridge || (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.YaashBridge) || /; wv\)/.test(ua));
 
-  function openModal(catIdx, appIdx) {
-    const app = catalog.categories[catIdx].apps[appIdx];
-    const shots = (app.screenshots && app.screenshots.length)
-      ? `<div class="modal-shots">${app.screenshots.map(s => `<img src="${s}" alt="${app.name}">`).join('')}</div>`
-      : '';
-    const highlights = (app.highlights || []).map(h => `<li>${h}</li>`).join('');
+let catalog = null, state = { chip: 'all' };
 
-    document.getElementById('modalContent').innerHTML = `
-      <button class="modal-close" onclick="document.getElementById('appModal').classList.remove('open')">✕</button>
-      <div class="app-top">
-        ${renderIcon(app)}
-        <div>
-          ${app.badgeText ? `<span class="milestone-pill">${app.badgeText}</span>` : ''}
-          <h2 class="app-title" style="font-size:1.45rem">${app.name}</h2>
-          <p class="app-tagline">${app.tagline || ''}</p>
-        </div>
-      </div>
-      ${shots}
-      <p class="app-desc" style="font-size:0.98rem;color:#1E293B">${app.description}</p>
-      ${highlights ? `<ul class="highlights" style="font-size:0.9rem">${highlights}</ul>` : ''}
-      <div class="badges" style="margin-top:18px">${renderBadges(app.platforms)}</div>
-    `;
-    document.getElementById('appModal').classList.add('open');
-  }
+function setup(){
+  const os = cfg.platform === 'ios' || cfg.platform === 'android' ? cfg.platform : (uaIOS ? 'ios' : 'android');
+  root.dataset.os = os;
+  const viewer = root.getAttribute('data-theme');
+  const dark = cfg.theme === 'dark' || (cfg.theme !== 'light' && (viewer ? viewer === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches));
+  root.dataset.scheme = dark ? 'dark' : 'light';
+  const wide = innerWidth >= 900;
+  root.dataset.form = cfg.layout === 'desktop' || cfg.layout === 'mobile' ? cfg.layout : (wide && !cfg.platform ? 'desktop' : 'mobile');
+}
 
-  async function hydrateAppStore(categories) {
-    const ids = [];
-    categories.forEach(c => c.apps.forEach(a => { if (a.itunesId) ids.push(a.itunesId); }));
-    if (!ids.length) return;
-    try {
-      const res = await fetch(`https://itunes.apple.com/lookup?id=${ids.join(',')}`);
-      const json = await res.json();
-      const map = {};
-      (json.results || []).forEach(r => { map[String(r.trackId)] = r; });
-      categories.forEach(c => c.apps.forEach(a => {
-        const meta = map[String(a.itunesId)];
-        if (meta) {
-          if (!a.iconUrl) a.iconUrl = meta.artworkUrl512 || meta.artworkUrl100;
-          if ((!a.screenshots || !a.screenshots.length) && meta.screenshotUrls) {
-            a.screenshots = meta.screenshotUrls;
-          }
-        }
-      }));
-    } catch (e) {}
-  }
+/* ================= catalog ================= */
+function suiteOf(id){ return catalog.suites.find(s => s.apps.some(a => a.id === id)); }
+function findApp(id){ for (const s of catalog.suites) for (const a of s.apps) if (a.id === id) return a; return null; }
+function resolveSuite(){
+  let id = String(cfg.suite || cfg.category || '').toLowerCase().trim();
+  id = (catalog.suiteAliases || {})[id] || id;
+  let s = catalog.suites.find(x => x.id === id);
+  if (!s && cfg.from) s = suiteOf(cfg.from);
+  /* no suite or from: the catalog's defaultSuite (Business), else the first suite */
+  return s || catalog.suites.find(x => x.id === catalog.defaultSuite) || catalog.suites[0];
+}
+/* Which link to show on this device. Android: Play, then web. iPhone: App Store, then a real web app. Desktop: all. */
+function links(app){
+  const p = app.platforms || {}, os = root.dataset.os, desk = root.dataset.form === 'desktop' && !uaMobile;
+  const site = (catalog.website || '').replace(/\/$/, '');
+  const realWeb = p.web && p.web.replace(/\/$/, '') !== site ? p.web : null;
+  const play = p.playStore ? withReferrer(p.playStore) : null;
+  if (desk) return [ play && {k:'play',label:'Google Play',url:play}, p.appStore && {k:'apple',label:'App Store',url:p.appStore}, realWeb && {k:'web',label:'Web app',url:realWeb}, p.chrome && {k:'chrome',label:'Chrome',url:p.chrome} ].filter(Boolean);
+  const chrome = p.chrome && {k:'chrome',label:'View',url:p.chrome,pc:true}; /* extensions install from Chrome on a computer */
+  if (os === 'ios' && cfg.platform === 'ios') return [ p.appStore && {k:'apple',label:'Get',url:p.appStore}, realWeb && {k:'web',label:'Open',url:realWeb}, chrome ].filter(Boolean); /* platform=ios: no Android apps */
+  if (os === 'ios') return [ p.appStore && {k:'apple',label:'Get',url:p.appStore}, realWeb && {k:'web',label:'Open',url:realWeb}, play && {k:'play',label:'Android',url:play}, chrome ].filter(Boolean);
+  return [ play && {k:'play',label:'Install',url:play}, realWeb && {k:'web',label:'Open',url:realWeb}, chrome ].filter(Boolean);
+}
+function withReferrer(u){
+  const src = 'yaash_' + (cfg.from || 'web');
+  return u + (u.includes('?') ? '&' : '?') + 'referrer=' + encodeURIComponent(`utm_source=${src}&utm_medium=more_apps&utm_campaign=cross_promo`);
+}
+function visible(app){ return app.id !== cfg.from && links(app).length > 0; }
 
-  function renderStats() {
-    let total = 0, android = 0, ios = 0, web = 0;
-    catalog.categories.forEach(c => c.apps.forEach(a => {
-      total++;
-      if (a.platforms.playStore) android++;
-      if (a.platforms.appStore) ios++;
-      if (a.platforms.web || a.platforms.chrome) web++;
-    }));
-    document.getElementById('statsStrip').innerHTML = `
-      <div class="stat-item"><strong>${total}</strong>Live Products</div>
-      <div class="stat-item"><strong>${android}</strong>Android Apps</div>
-      <div class="stat-item"><strong>${ios}</strong>iOS Apps</div>
-      <div class="stat-item"><strong>${web}</strong>Web & Chrome</div>
-    `;
-  }
+/* ================= rendering ================= */
+/* Store icon when apps.json has one (falls back to the drawn icon if it can't load, e.g. offline) */
+function icon(app){
+  const t = ICONS[app.iconStyle] || ICONS.automation;
+  const img = app.iconUrl ? `<img class="si" src="${esc(app.iconUrl)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  return `<span class="ic${img ? ' has' : ''}" style="background:linear-gradient(145deg,${t[1]},${t[0]})">${G(t[2])}${img}</span>`;
+}
+/* store listing data for this device: App Store data on iPhone, Play data elsewhere */
+function listing(app){
+  const st = app.store || {}, ios = root.dataset.os === 'ios' && root.dataset.form !== 'desktop';
+  const L = (ios ? st.ios : st.android) || st.android || st.ios || {};
+  return { shots: (L.shots && L.shots.length ? L.shots : app.screenshots) || [], rating: L.rating, ratingCount: L.ratingCount };
+}
+function stars(a){
+  const app = listing(a);
+  return app.rating ? `<span class="rate">${esc(Number(app.rating).toFixed(1))} ★${app.ratingCount ? ` · ${esc(compact(app.ratingCount))} reviews` : ''}</span>` : '';
+}
+/* honest connectivity line: only apps marked in apps.json claim offline; server apps say they need internet and a plan */
+function netNote(a){ return a.connectivity === 'offline' ? 'No ads · Works offline' : a.connectivity === 'online-plan' ? 'No ads · Needs internet & a plan' : 'No ads'; }
+function compact(n){ n = Number(n) || 0; return n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,'') + 'M' : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,'') + 'K' : String(n); }
+function suiteBg(s){ const c = SUITE_COLORS[s.id] || SUITE_COLORS.business; return `--h1:${c[0]};--h2:${c[1]}`; }
 
-  function render() {
-    const root = document.getElementById('dashboard');
-    root.innerHTML = '';
+function renderHero(featured){
+  const apps = featured.apps.filter(visible);
+  const from = cfg.from && findApp(cfg.from);
+  const fan = apps.slice(0, 3).map(a => icon(a)).join('');
+  const tiles = apps.map(a => {
+    const l = links(a)[0];
+    const t = ICONS[a.iconStyle] || ICONS.automation, shot = listing(a).shots[0];
+    return `<button class="tile rp" data-app="${esc(a.id)}" style="--c0:${t[0]};--c1:${t[1]}">
+      <span class="art">${shot ? `<img class="shot" src="${esc(shot)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="glyph">${G(t[2])}</span>${a.badgeText ? `<span class="glass">${esc(a.badgeText)}</span>` : ''}${icon(a)}</span>
+      <span class="info"><span><b>${esc(a.name)}</b>${shortName(a) ? `<span class="sn">${esc(shortName(a))}</span>` : ''}<small>${esc(a.tagline)}</small></span>
+      <span class="ft">${stars(a) || `<span class="rate">${netNote(a)}</span>`}<span class="get">${esc(root.dataset.form === 'desktop' ? 'View' : l.label)}</span></span></span>
+    </button>`;
+  }).join('');
+  const hero = $('hero');
+  hero.setAttribute('style', suiteBg(featured));
+  hero.innerHTML = `
+    <div class="hd">
+      <div><div class="eyebrow">${UI.sparkle}${from ? 'Picked for you' : 'Featured suite'}</div>
+      <h2>${esc(featured.name)}</h2><p>${esc(featured.blurb || '')}</p>
+      <div class="facts"><span>${apps.length} ${apps.length === 1 ? 'app' : 'apps'}</span><span>No ads</span>${apps.length && apps.every(x => x.connectivity === 'offline') ? '<span>Works offline</span>' : ''}</div></div>
+      <div class="fan" aria-hidden="true">${fan}</div>
+    </div>
+    ${tiles ? `<div class="rail" id="rail">${tiles}</div>` : `<p class="soon">More ${esc(featured.name)} apps are on the way.</p>`}
+    ${from ? `<div class="self">${icon(from)}<span>You're using ${esc(from.name)}</span></div>` : ''}`;
+  document.querySelector('meta[name=theme-color]').content = (SUITE_COLORS[featured.id] || SUITE_COLORS.business)[0];
+}
 
-    catalog.categories.forEach((cat, catIdx) => {
-      const items = cat.apps.map((app, appIdx) => ({ app, appIdx })).filter(({ app }) => {
-        const pMatch = activePlatform === 'all' || Boolean(app.platforms[activePlatform]);
-        const q = searchQuery.toLowerCase();
-        const tMatch = !q ||
-          app.name.toLowerCase().includes(q) ||
-          (app.tagline && app.tagline.toLowerCase().includes(q)) ||
-          app.description.toLowerCase().includes(q);
-        return pMatch && tMatch;
-      });
+function renderChips(order){
+  $('chips').innerHTML = [{id:'all', name:'All'}].concat(order).map(s =>
+    `<button class="chip rp" data-chip="${esc(s.id)}" aria-pressed="${state.chip === s.id}">${UI.check}${esc(s.name)}</button>`).join('');
+  $('dnav').innerHTML = order.map(s => `<a href="#${esc(s.id)}">${esc(s.name)}</a>`).join('');
+}
 
-      if (!items.length) return;
+/* second line only when it adds something: hidden when every word of the short name is already in the title (EMI CalC / EMI Calc, Duo Moment - Dual Camera / Duo Moment) */
+function words(t){ return String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').filter(Boolean); }
+function shortName(a){ if (!a.shortName) return ''; const t = new Set(words(a.name)); return words(a.shortName).every(w => t.has(w)) ? '' : a.shortName; }
+function row(a){
+  const ls = links(a), l = ls[0], sn = shortName(a);
+  return `<div class="row rp" role="button" tabindex="0" data-app="${esc(a.id)}">
+    <span class="hd2">${icon(a)}<span class="tx"><b>${esc(a.name)}</b>${sn ? `<span class="sn">${esc(sn)}</span>` : ''}<small>${esc(l.pc && root.dataset.form !== 'desktop' ? 'Chrome extension for your computer' : a.tagline)}</small></span></span>
+    <span class="dsc">${esc(a.tagline)}</span>
+    ${root.dataset.form === 'desktop' && listing(a).shots.length ? `<span class="thumbs">${listing(a).shots.slice(0, 3).map(u => `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</span>` : ''}
+    <span class="stores">${ls.map(x => `<a class="store ${x.k === 'play' ? '' : 'alt'}" href="${esc(x.url)}" target="_blank" rel="noopener" data-open="${esc(a.id)}">${UI[x.k] || ''}${esc(x.label)}</a>`).join('')}</span>
+    <a class="get rp" href="${esc(l.url)}" target="_blank" rel="noopener" data-open="${esc(a.id)}" aria-label="${esc(l.label + ' ' + a.name)}">${esc(l.label)}</a>
+  </div>`;
+}
 
-      const section = document.createElement('section');
-      section.className = 'category-section';
+const SUITE_ICONS = {
+  business:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  kids:'<path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/>',
+  wellness:'<path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/>',
+  utilities:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'
+};
+function renderList(order, featured){
+  const desk = root.dataset.form === 'desktop';
+  const shown = order.filter(s => state.chip === 'all' ? (desk || s.id !== featured.id) : s.id === state.chip);
+  const html = shown.map(s => {
+    const apps = s.apps.filter(visible);
+    if (!apps.length) return '';
+    const c = SUITE_COLORS[s.id] || SUITE_COLORS.business;
+    return `<section class="sec" id="${esc(s.id)}"><h3><i class="sic" style="background:linear-gradient(145deg,${c[1]},${c[0]})">${G(SUITE_ICONS[s.id] || SUITE_ICONS.utilities)}</i><em>${esc(s.name)}</em><span>${apps.length} ${apps.length === 1 ? 'app' : 'apps'}</span></h3><div class="grp">${apps.map(row).join('')}</div></section>`;
+  }).join('');
+  $('list').innerHTML = (html || `<p class="empty">More apps for this suite are on the way.</p>`);
+  [...document.querySelectorAll('#list .row')].forEach((r, i) => r.style.setProperty('--i', Math.min(i, 14)));
+}
 
-      const cards = items.map(({ app, appIdx }) => {
-        const shots = (app.screenshots && app.screenshots.length)
-          ? `<div class="screenshots-row">${app.screenshots.map(s => `<img src="${s}" class="screenshot-thumb" loading="lazy" onclick="openModal(${catIdx},${appIdx})">`).join('')}</div>`
-          : '';
-        const highlights = (app.highlights || []).slice(0, 3).map(h => `<li>${h}</li>`).join('');
+function renderFoot(){
+  $('promise').innerHTML = [[UI.noads,'No ads, ever','In every Yaash app'],[UI.offline,'Offline-first','Many apps need no internet'],[UI.lock,'Privacy-first','Your data is never sold']]
+    .map(x => `<div>${x[0]}<b>${x[1]}</b>${x[2]}</div>`).join('');
+  const os = root.dataset.os, desk = root.dataset.form === 'desktop', dev = catalog.developer || {};
+  const more = [];
+  if ((desk || os === 'android') && dev.playStore) more.push(`<a class="more rp" href="${esc(dev.playStore)}" target="_blank" rel="noopener">${UI.play}See all on Google Play</a>`);
+  if ((desk || os === 'ios') && dev.appStore) more.push(`<a class="more rp" href="${esc(dev.appStore)}" target="_blank" rel="noopener">${UI.apple}See all on the App Store</a>`);
+  $('foot').innerHTML = `${more.join('')}<p class="brandline">${catalog.logoUrl ? `<img src="${esc(catalog.logoUrl)}" alt="${esc(catalog.brand)}" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt}))">` : `<b>${esc(catalog.brand)}</b>`}<span>${esc(catalog.tagline)}</span></p><p><a href="${esc(catalog.website)}" target="_blank" rel="noopener" style="color:var(--tint)">${esc(catalog.website.replace(/^https?:\/\//, ''))}</a></p>`;
+}
 
-        return `
-          <article class="app-card">
-            <div>
-              <div class="app-top">
-                ${renderIcon(app)}
-                <div>
-                  ${app.badgeText ? `<span class="milestone-pill">${app.badgeText}</span>` : ''}
-                  <h3 class="app-title">${app.name}</h3>
-                  <p class="app-tagline">${app.tagline || ''}</p>
-                </div>
-              </div>
-              <p class="app-desc">${app.description}</p>
-              ${highlights ? `<ul class="highlights">${highlights}</ul>` : ''}
-              ${shots}
-            </div>
-            <div class="card-footer">
-              <div class="badges">${renderBadges(app.platforms)}</div>
-              <button class="details-btn" onclick="openModal(${catIdx},${appIdx})">Details</button>
-            </div>
-          </article>
-        `;
-      }).join('');
+function render(){
+  if (!catalog) return;
+  setup();
+  const featured = resolveSuite();
+  const order = [featured].concat(catalog.suites.filter(s => s !== featured));
+  if (state.chip !== 'all' && !order.some(s => s.id === state.chip)) state.chip = 'all';
+  renderHero(featured); renderChips(order); renderList(order, featured); renderFoot();
+  const b = $('back');
+  b.hidden = !(cfg.back === '1' || cfg.back === 'true');
+  b.innerHTML = root.dataset.os === 'ios' ? UI.iosBack + '<span>Back</span>' : UI.back;
+}
 
-      section.innerHTML = `
-        <div class="category-header">
-          <h2 class="category-title">${cat.name}</h2>
-          <span class="category-count">${items.length} ${items.length === 1 ? 'Product' : 'Products'}</span>
-        </div>
-        <div class="app-grid">${cards}</div>
-      `;
-      root.appendChild(section);
-    });
-  }
+/* ================= details sheet ================= */
+function openSheet(id){
+  const a = findApp(id); if (!a) return;
+  const ls = links(a), sh = $('sheet');
+  const sl = listing(a).shots;
+  const shots = sl.length ? `<div class="shots">${sl.map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>` : '';
+  sh.innerHTML = `<div class="grab"></div><button class="close" data-close aria-label="Close">${UI.close}</button>
+    <div class="sh-top">${icon(a)}<div><h4 id="shName">${esc(a.name)}</h4><p>${esc(a.tagline)}</p><p>${esc((a.badgeText ? a.badgeText + ' · ' : '') + netNote(a))}</p>${stars(a)}</div></div>
+    ${ls.map((l, i) => `<a class="sh-cta rp" style="${i ? 'background:var(--tintSoft);color:var(--onTint)' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener" data-open="${esc(a.id)}">${esc(root.dataset.form === 'desktop' ? 'Get it on ' + l.label : (l.pc ? 'See it in the Chrome Web Store' : l.k === 'apple' ? 'Get on the App Store' : l.k === 'play' ? 'Install from Google Play' : 'Open the web app'))}</a>`).join('')}
+    ${ls[0] && ls[0].pc && root.dataset.form !== 'desktop' ? `<p class="desc" style="color:var(--ink2)">This is a Chrome extension. Install it from Chrome on your computer.</p>` : ''}
+    ${shots}
+    <p class="desc">${esc(a.description)}</p>
+    <ul class="hl">${(a.highlights || []).map(h => `<li>${UI.check}<span>${esc(h)}</span></li>`).join('')}</ul>`;
+  sh.hidden = false; sh.scrollTop = 0;
+  requestAnimationFrame(() => { sh.classList.add('on'); $('scrim').classList.add('on'); });
+  if (location.hash !== '#details') history.pushState(null, '', '#details');
+}
+function closeSheet(fromHistory){
+  const sh = $('sheet'); if (!sh.classList.contains('on')) return;
+  sh.classList.remove('on'); $('scrim').classList.remove('on'); sh.style.transform = '';
+  setTimeout(() => { if (!sh.classList.contains('on')) sh.hidden = true; }, 330);
+  if (!fromHistory && location.hash === '#details') history.back();
+}
+addEventListener('popstate', () => closeSheet(true));
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+/* drag the sheet down to close (mobile) */
+{
+  let y0 = null, dy = 0; const sh = $('sheet');
+  sh.addEventListener('touchstart', e => { if (sh.scrollTop <= 0 && root.dataset.form !== 'desktop') { y0 = e.touches[0].clientY; dy = 0; sh.style.transition = 'none'; } }, {passive:true});
+  sh.addEventListener('touchmove', e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sh.style.transform = `translateY(${dy}px)`; }, {passive:true});
+  sh.addEventListener('touchend', () => { if (y0 === null) return; sh.style.transition = ''; y0 = null; if (dy > 110) closeSheet(); else sh.style.transform = ''; });
+}
 
-  document.getElementById('searchInput').addEventListener('input', e => {
-    searchQuery = e.target.value;
-    render();
-  });
+/* ================= talking to the host app =================
+   The app can register a JavaScript channel named YaashBridge (Flutter webview_flutter / Android addJavascriptInterface)
+   or a WKScriptMessageHandler named YaashBridge (iOS). It receives JSON: {"action":"open","url":...,"app":...} or {"action":"close"}.
+   Without a bridge, links open as normal links. */
+function toHost(msg){
+  const s = JSON.stringify(msg);
+  try {
+    if (window.YaashBridge && window.YaashBridge.postMessage) { window.YaashBridge.postMessage(s); return true; }
+    const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.YaashBridge;
+    if (h) { h.postMessage(s); return true; }
+  } catch(e) {}
+  return false;
+}
 
-  document.querySelectorAll('#platformFilters .filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#platformFilters .filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activePlatform = btn.dataset.platform;
-      render();
-    });
-  });
+/* ================= events ================= */
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-open]');
+  if (open) { if (toHost({action:'open', url:open.href, app:open.dataset.open, from:cfg.from || null})) e.preventDefault(); e.stopPropagation(); return; }
+  const chip = e.target.closest('[data-chip]');
+  if (chip) { state.chip = chip.dataset.chip; render(); scrollTo({top: Math.max(0, $('chips').offsetTop - 64), behavior:'smooth'}); return; }
+  const card = e.target.closest('[data-app]');
+  if (card) { openSheet(card.dataset.app); return; }
+  if (e.target.closest('[data-close]') || e.target.id === 'scrim') { closeSheet(); return; }
+  if (e.target.closest('#back')) { if (!toHost({action:'close'})) history.back(); }
+});
+document.addEventListener('keydown', e => {
+  const r = e.target.closest && e.target.closest('.row[data-app]');
+  if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet(r.dataset.app); }
+});
+/* Material ripple on Android */
+document.addEventListener('pointerdown', e => {
+  if (root.dataset.os !== 'android') return;
+  const el = e.target.closest('.rp'); if (!el) return;
+  const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+  const s = document.createElement('span'); s.className = 'rip';
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d/2}px;top:${e.clientY - r.top - d/2}px`;
+  el.appendChild(s); setTimeout(() => s.remove(), 520);
+});
+addEventListener('scroll', () => root.classList.toggle('scrolled', scrollY > 8), {passive:true});
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const f = root.dataset.form; setup(); if (root.dataset.form !== f) render(); }, 150); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', render);
+new MutationObserver(render).observe(root, {attributes:true, attributeFilter:['data-theme']});
 
-  fetch('apps.json')
-    .then(r => r.json())
-    .then(async data => {
-      catalog = data;
-      renderStats();
-      render();
-      await hydrateAppStore(catalog.categories);
-      render();
-    });
+/* ================= load =================
+   Shows the cached list at once (works offline), then refreshes from apps.json. */
+function applyItunes(meta){
+  if (!meta) return;
+  catalog.suites.forEach(s => s.apps.forEach(a => {
+    const m = a.itunesId && meta[a.itunesId];
+    if (m) { if (!a.iconUrl && m.icon) a.iconUrl = m.icon; if (!(a.screenshots || []).length && m.shots) a.screenshots = m.shots; }
+  }));
+}
+async function hydrateItunes(){
+  const ids = []; catalog.suites.forEach(s => s.apps.forEach(a => a.itunesId && ids.push(a.itunesId)));
+  if (!ids.length) return;
+  try {
+    const r = await fetch('https://itunes.apple.com/lookup?id=' + ids.join(','));
+    const j = await r.json(), meta = {};
+    (j.results || []).forEach(x => { meta[String(x.trackId)] = {icon: x.artworkUrl512 || x.artworkUrl100, shots: (x.screenshotUrls || []).slice(0, 6)}; });
+    store.set(ITUNES_KEY, meta); applyItunes(meta); render();
+  } catch(e) {}
+}
+function useCatalog(c){ catalog = JSON.parse(JSON.stringify(c)); applyItunes(store.get(ITUNES_KEY)); render(); }
+function showOffline(){
+  setup();
+  $('list').innerHTML = `<div class="empty"><p>Connect to the internet once to see all Yaash apps.</p><button id="retry">Try again</button></div>`;
+  $('retry').onclick = () => location.reload();
+}
+async function load(){
+  if (window.YAASH_CATALOG) { useCatalog(window.YAASH_CATALOG); return; }
+  const cached = store.get(CACHE_KEY);
+  if (cached) useCatalog(cached); else setup();
+  try {
+    const r = await fetch('apps.json', {cache:'no-cache'});
+    if (!r.ok) throw 0;
+    const fresh = await r.json();
+    store.set(CACHE_KEY, fresh);
+    useCatalog(fresh);
+  } catch(e) { if (!cached) showOffline(); }
+  hydrateItunes();
+}
+window.YaashMoreApps = { render(p){ Object.keys(cfg).forEach(k => delete cfg[k]); Object.assign(cfg, p || {}); state.chip = 'all'; closeSheet(); render(); scrollTo(0, 0); } };
+load();
+}
 </script>
 </body>
 </html>

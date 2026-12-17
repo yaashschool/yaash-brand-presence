@@ -1,82 +1,178 @@
 {
   "brand": "YAASH",
-  "tagline": "This World Deserves Better Software",
+  "logoUrl": "assets/yaash-logo.png",
+  "defaultSuite": "business",
+  "tagline": "This World Deserves Better Solutions",
+  "promise": "Privacy-first and ad-free, with many apps that work offline",
   "website": "https://yaash.co.in",
-  "categories": [
+  "developer": {
+    "playStore": "https://play.google.com/store/apps/dev?id=9021785353050113176",
+    "appStore": "https://apps.apple.com/vn/developer/yaash-india/id6797013656"
+  },
+  "suiteAliases": {
+    "education": "kids",
+    "learning": "kids",
+    "games": "kids",
+    "lifestyle": "wellness",
+    "health": "wellness",
+    "productivity": "business",
+    "tools": "utilities"
+  },
+  "suites": [
     {
       "id": "business",
-      "name": "Business & Productivity",
+      "name": "Business",
+      "blurb": "Run your shop, your field team and your paperwork",
       "apps": [
         {
+          "id": "printer",
           "name": "Bluetooth Thermal Printer",
-          "tagline": "50,000+ Downloads • Print receipts, PDFs & labels on 58mm, 80mm & 112mm printers",
+          "shortName": "Printer",
+          "tagline": "Print receipts, PDFs & labels on 58mm, 80mm & 112mm printers",
           "description": "Fast, reliable ESC/POS Bluetooth thermal printing for retail shops, billing counters, and delivery teams. Print PDFs, images, text, barcodes, and QR codes directly from your phone without complex setup.",
-          "highlights": ["Supports 58mm, 80mm & 112mm ESC/POS printers", "Print PDFs, receipts, images, barcodes & QR codes", "Works completely offline via Bluetooth"],
+          "highlights": [
+            "Supports 58mm, 80mm & 112mm ESC/POS printers",
+            "Print PDFs, receipts, images, barcodes & QR codes",
+            "Works completely offline via Bluetooth"
+          ],
           "badgeText": "50K+ Downloads",
           "iconStyle": "printer",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.printer"
           },
-          "iconUrl": "",
+          "iconUrl": "https://play-lh.googleusercontent.com/nVl4XF9oQAZVBBm6xWWoBpY0nUGJ39lQLgH3bDreIiandU4GmEZqdtPgon9uWJa2uzwGWNB2GlbVXdMJm71UFQ=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        },
+        {
+          "id": "gpscamera",
+          "name": "Yaash GPS Camera",
+          "shortName": "GPS Camera",
+          "tagline": "Geotagged photos with map, address & timestamp",
+          "description": "100% ad-free geotagged camera. Stamps live latitude, longitude, street address, map snapshot, and verified date/time onto every photo.",
+          "highlights": [
+            "100% ad-free",
+            "Live GPS coordinates, street address & map overlay",
+            "Ideal for site visits, field work & travel"
+          ],
+          "badgeText": "10K+ Downloads",
+          "iconStyle": "gps",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.gpscamera"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/8-QTPoy1AevFvkpbJSBVNuHmFSyXEKq9voaSAaU3_DfZbca99jRW-vmBatKow9em2lyTowDb8NhE9fq59aUq=s256",
           "screenshots": []
         },
         {
+          "id": "attendance",
           "name": "Yaash Biometric Attendance",
-          "tagline": "10,000+ Downloads • AI Face Recognition & NFC Kiosk Attendance",
-          "description": "Turn any Android tablet or phone into a contactless attendance terminal. Combines on-device AI face matching with instant NFC card/tag tap check-ins and offline sync.",
-          "highlights": ["On-device AI face recognition", "Instant NFC card & tag tap check-in", "Zero-cloud privacy & offline reliability"],
+          "shortName": "Attendance",
+          "tagline": "AI Face Recognition & NFC Kiosk Attendance",
+          "description": "Turn any Android tablet or phone into a contactless attendance terminal. Combines AI face matching with instant NFC card/tag tap check-ins, synced through Yaash's servers. Needs internet and a Yaash plan.",
+          "highlights": [
+            "AI face recognition check-in",
+            "Instant NFC card & tag tap check-in",
+            "Cloud sync with a Yaash plan"
+          ],
           "badgeText": "10K+ Downloads",
           "iconStyle": "biometric",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.biometric_attendance",
             "web": "https://biometric.yaash.co.in"
           },
-          "iconUrl": "",
-          "screenshots": []
+          "iconUrl": "https://play-lh.googleusercontent.com/fStYou1s8q0alz2M6nDCUpwmk4jNy2Lly9IsYvo088q-x5t7VW_xjOWO9oPJ9EdXIBai-_SJQq9eysn_Fv7FZg=s256",
+          "screenshots": [],
+          "connectivity": "online-plan"
         },
         {
+          "id": "imagetopdf",
+          "name": "Image to PDF Converter",
+          "shortName": "Image to PDF",
+          "tagline": "Convert images to PDF, compress, reorder & share offline",
+          "description": "Offline-first PDF creator supporting 15+ languages, High/Medium/Low compression modes, drag-and-drop page sorting, crop filters, and a built-in file manager.",
+          "highlights": [
+            "Available on Android & iOS",
+            "Offline compression & drag-to-reorder pages",
+            "Zero account or cloud upload needed"
+          ],
+          "itunesId": "6818979798",
+          "iconStyle": "pdf",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.image_to_pdf",
+            "appStore": "https://apps.apple.com/in/app/image-to-pdf-converter-yaash/id6818979798"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/TA8sn6L5a9TYsP2CK00UprzdWDqi0DxoX2C1YRkPLYVrokrGtk7vvRE9dQQ8pTpVia7V832qASANLns_XnhjMQ=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        },
+        {
+          "id": "academy",
           "name": "Academy Management System",
+          "shortName": "Academy",
           "tagline": "Manage students, fees, attendance & coaches in one platform",
-          "description": "Complete academy and coaching center operations platform with role-based access for admins, coaches, and parents, attendance tracking, fee collection, and PDF/Excel reports.",
-          "highlights": ["Admin, coach & parent access portals", "Student attendance & fee tracking", "One-tap PDF & Excel report exports"],
+          "description": "Complete academy and coaching center operations platform with role-based access for admins, coaches, and parents, attendance tracking, fee collection, and PDF/Excel reports. Runs on Yaash's servers, so it needs internet and a Yaash plan.",
+          "highlights": [
+            "Admin, coach & parent access portals",
+            "Student attendance & fee tracking",
+            "One-tap PDF & Excel report exports"
+          ],
           "iconStyle": "academy",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.academy_management"
           },
-          "iconUrl": "",
-          "screenshots": []
+          "iconUrl": "https://play-lh.googleusercontent.com/nJxdc6SQXHs1G24VHGCc-Imop-DVyb5kgw6kThB5ld59_rZkjpp9TZw8SBEGRCcijamE1l86MY1SByieM-V0=s256",
+          "screenshots": [],
+          "connectivity": "online-plan"
         },
         {
+          "id": "promo",
           "name": "Promo - Video Marketing Studio",
+          "shortName": "Promo",
           "tagline": "Create promo videos with ready-made templates & auto-upload",
           "description": "Build 9:16 Reels/Shorts and 16:9 widescreen promotional videos in seconds. Customize brand text, audio, and assets with direct publishing workflows.",
-          "highlights": ["9:16 vertical & 16:9 widescreen templates", "Custom brand text, logo & audio overlays", "Fast export for YouTube Shorts & Reels"],
+          "highlights": [
+            "9:16 vertical & 16:9 widescreen templates",
+            "Custom brand text, logo & audio overlays",
+            "Fast export for YouTube Shorts & Reels"
+          ],
           "iconStyle": "promo",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.promo",
             "web": "https://yaash.co.in"
           },
-          "iconUrl": "",
+          "iconUrl": "https://play-lh.googleusercontent.com/ozHwsZ46edUiPPxy-1eYtCqiyi_9oBivvNqnfB5128NLCr4wGt3cpxw50AmtWGNMY8XJ4mXb-aYJ_cWyczi3bQ=s256",
           "screenshots": []
         },
         {
+          "id": "mart",
           "name": "Yaash Mart",
+          "shortName": "Mart",
           "tagline": "Direct-to-consumer & local online shopping platform",
           "description": "Seamless mobile and web shopping experience offering curated products, fast checkout, and real-time order tracking across Android and web.",
-          "highlights": ["Available on Android & Web", "Fast checkout & live order tracking", "Direct-to-consumer storefront"],
+          "highlights": [
+            "Available on Android & Web",
+            "Fast checkout & live order tracking",
+            "Direct-to-consumer storefront"
+          ],
           "iconStyle": "mart",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.customer",
             "web": "https://yaash.co.in"
           },
-          "iconUrl": "",
+          "iconUrl": "https://play-lh.googleusercontent.com/zuB37s3OMIKf91Srg619s2Jcys9Q1lYUJiJZ-MEOnqOEoYPmdME0yJJKaDSv4k6hk7KIzRg181F9BzR8lkfZsQ=s256",
           "screenshots": []
         },
         {
+          "id": "clarifai",
           "name": "Yaash ClarifAI",
+          "shortName": "ClarifAI",
           "tagline": "AI browser assistant extension for Google Chrome",
           "description": "Boost browser productivity with instant AI summarization, explanations, and writing assistance directly inside your Chrome workflow.",
-          "highlights": ["Instant page & text explanations", "Lightweight Chrome Web Store extension", "Fast keyboard-friendly workflow"],
+          "highlights": [
+            "Instant page & text explanations",
+            "Lightweight Chrome Web Store extension",
+            "Fast keyboard-friendly workflow"
+          ],
           "iconStyle": "ai",
           "platforms": {
             "chrome": "https://chromewebstore.google.com/detail/yaash-clarifai/jdfkbnfgikecabhbeheabhlklkpffbjm"
@@ -87,193 +183,248 @@
       ]
     },
     {
-      "id": "utilities",
-      "name": "Everyday Utilities",
+      "id": "kids",
+      "name": "Kids & Learning",
+      "blurb": "Screen time that teaches something",
       "apps": [
         {
-          "name": "Trust Cam - Yaash",
-          "tagline": "Cryptographically signed field proof-of-work camera",
-          "description": "Tamper-evident camera built for field verification and compliance. Combines 4-layer anti-spoofing with hardware Keystore cryptographic signing so every capture is verifiable offline.",
-          "highlights": ["Hardware Keystore cryptographic signing", "4-layer location & time anti-spoofing", "100% offline verification workflow"],
-          "iconStyle": "trustcam",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.trustcam"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
-          "name": "Yaash GPS Camera",
-          "tagline": "10,000+ Downloads • Geotagged photos with map, address & timestamp",
-          "description": "100% ad-free, zero-data-collected geotagged camera. Stamps live latitude, longitude, street address, map snapshot, and verified date/time onto every photo.",
-          "highlights": ["100% ad-free & zero cloud tracking", "Live GPS coordinates, street address & map overlay", "Ideal for site visits, field work & travel"],
-          "badgeText": "10K+ Downloads",
-          "iconStyle": "gps",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.gpscamera"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
-          "name": "QR Studio",
-          "tagline": "Offline custom QR code & 1D barcode generator",
-          "description": "Design high-resolution custom QR codes and standard 1D barcodes offline with custom colors, center logo overlays, and instant batch export.",
-          "highlights": ["Supports QR codes & 1D retail barcodes", "Custom colors & center brand logo overlays", "Batch generation & high-res PNG/SVG export"],
-          "iconStyle": "qr",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.qrstudio"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
-          "name": "Duo Moment - Dual Camera",
-          "tagline": "Record simultaneously with front & back cameras",
-          "description": "Dual-view video recorder for vloggers and creators with Picture-in-Picture, Circular PiP, Split Screen layouts, smart fallback, and watermark-free exports.",
-          "highlights": ["Front + Back simultaneous recording", "Split Screen, PiP & Circular PiP modes", "Watermark-free HD exports"],
-          "iconStyle": "duocam",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.dual_camera"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
-          "name": "Image to PDF Converter",
-          "tagline": "Convert images to PDF, compress, reorder & share offline",
-          "description": "Offline-first PDF creator supporting 15+ languages, High/Medium/Low compression modes, drag-and-drop page sorting, crop filters, and a built-in file manager.",
-          "highlights": ["Available on Android & iOS", "Offline compression & drag-to-reorder pages", "Zero account or cloud upload needed"],
-          "itunesId": "6818979798",
-          "iconStyle": "pdf",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.image_to_pdf",
-            "appStore": "https://apps.apple.com/in/app/image-to-pdf-converter-yaash/id6818979798"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
-          "name": "Phone Automation",
-          "tagline": "Automate tasks with SMS, Telegram, API, NFC & Schedule triggers",
-          "description": "Build background workflows on Android using time schedules, custom intervals, NFC tags, and location triggers to send Telegram messages, SMS alerts, or call REST APIs.",
-          "highlights": ["Schedule, NFC, Location & Battery triggers", "Telegram bot, SMS & webhook REST API actions", "Runs locally on device without cloud servers"],
-          "iconStyle": "automation",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.automation"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
-          "name": "Yaash NFC Tools",
-          "tagline": "Read, write, erase & format NFC tags effortlessly",
-          "description": "Fast, clean utility to inspect NFC tag memory and write text, URLs, contacts, and Wi-Fi credentials with zero data collection.",
-          "highlights": ["Read NDEF records & tag chip specs", "Write URLs, Wi-Fi, vCards & custom text", "Ad-free & privacy-first"],
-          "iconStyle": "nfc",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.nfc_tools"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
-          "name": "EMI CalC",
-          "tagline": "Calculate monthly loan EMIs with zero annoying ads",
-          "description": "Clean financial calculator to estimate monthly loan repayments, total interest payable, and compare loan tenures offline without ads.",
-          "highlights": ["Instant EMI & interest breakdown", "Compare multiple loan tenures side by side", "100% ad-free & offline"],
-          "iconStyle": "emi",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.emicalc"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        }
-      ]
-    },
-    {
-      "id": "education",
-      "name": "Kids, Education & Games",
-      "apps": [
-        {
+          "id": "kidslogic",
           "name": "Kids.Logic.init(365)",
+          "shortName": "Kids Logic",
           "tagline": "Fun coding & visual programming puzzle game for kids",
           "description": "Teaches kids sequential logic, loops, and problem-solving through interactive visual programming puzzles—designed so education is a source of joy, not stress.",
-          "highlights": ["Available on Android & iOS", "Visual block coding with loops & sequences", "Kid-safe, ad-free learning environment"],
+          "highlights": [
+            "Available on Android & iOS",
+            "Visual block coding with loops & sequences",
+            "Kid-safe, ad-free learning environment"
+          ],
           "itunesId": "6797013654",
           "iconStyle": "kidslogic",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.kids_logic_init",
             "appStore": "https://apps.apple.com/us/app/kids-logic-init-365/id6797013654"
           },
-          "iconUrl": "",
+          "iconUrl": "https://play-lh.googleusercontent.com/q25Svrer1jkvw85qS4mYxF0yaVq_yWZfCOJh2gbOgTkMcSruou7Kwn0SDAIq25DREJuTzVWmUl7rDk1_o6PpfQ=s256",
           "screenshots": []
         },
         {
+          "id": "logicgates",
           "name": "Logic Gates Game",
+          "shortName": "Logic Gates",
           "tagline": "Learn digital logic & Boolean circuits across 100+ levels",
           "description": "Interactive circuit simulator where players wire AND, OR, NOT, NAND, NOR, and XOR gates to light up outputs and master digital electronics visually.",
-          "highlights": ["100+ progressive Boolean logic puzzles", "Hands-on AND, OR, NOT, NAND, NOR & XOR gates", "Great for students & electronics enthusiasts"],
+          "highlights": [
+            "100+ progressive Boolean logic puzzles",
+            "Hands-on AND, OR, NOT, NAND, NOR & XOR gates",
+            "Great for students & electronics enthusiasts"
+          ],
           "iconStyle": "gates",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.gate_game"
           },
-          "iconUrl": "",
+          "iconUrl": "https://play-lh.googleusercontent.com/8bKOT9SqRVczGYyZYCB-S168RvqSVH-nwTZnUVLyWyeokCPFt8_nUOboS6cTxXqbnJUzhcin5_2E2KmXGgn6=s256",
           "screenshots": []
         },
         {
+          "id": "p2pchess",
           "name": "P2P Chess",
+          "shortName": "Chess",
           "tagline": "Offline Bluetooth multiplayer, Pass & Play, and AI Chess",
           "description": "Play real-time multiplayer chess with nearby friends completely offline over Bluetooth Low Energy (BLE), challenge the built-in AI, or use tournament chess clocks with PGN export.",
-          "highlights": ["Offline 2-player Bluetooth Low Energy (BLE)", "Smart AI opponent & Pass-and-Play modes", "Built-in tournament clocks & PGN export"],
+          "highlights": [
+            "Offline 2-player Bluetooth Low Energy (BLE)",
+            "Smart AI opponent & Pass-and-Play modes",
+            "Built-in tournament clocks & PGN export"
+          ],
           "iconStyle": "chess",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.p2pchess"
           },
-          "iconUrl": "",
-          "screenshots": []
+          "iconUrl": "https://play-lh.googleusercontent.com/nAamm0YlzapLRY7MG8wvTielmT_reh6M9t0U7vO8S2I3lYfbHkFFNiTWax1j6cs0wU2AuyV12BjtBk566elWwg=s256",
+          "screenshots": [],
+          "connectivity": "offline"
         }
       ]
     },
     {
-      "id": "lifestyle",
-      "name": "Lifestyle & Wellness",
+      "id": "wellness",
+      "name": "Health & Wellness",
+      "blurb": "Small daily habits, kept private",
       "apps": [
         {
-          "name": "திருக்குறள் - The Life Lesson",
-          "tagline": "1,330 couplets with offline AI semantic search & Tamil audio",
-          "description": "Complete offline Thirukkural companion featuring on-device semantic search for real-life dilemmas, Tamil audio recitation, Mu. Va, Solomon Pappaiah & Kalaignar commentaries, and a Visual Card Studio.",
-          "highlights": ["Offline semantic search across all 1,330 couplets", "Tamil audio recitation & 3 classic commentaries", "Visual Card Studio for sharing quotes"],
-          "iconStyle": "kural",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.thirukkural"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
-          "name": "Heart to Heart",
-          "tagline": "End-to-end encrypted emotional connection app for couples",
-          "description": "Private 1-to-1 space for couples and close ones featuring encrypted chat, one-tap emotional gestures, partner battery status, shared notes, and date planners.",
-          "highlights": ["Private 1-to-1 encrypted messaging", "One-tap emotional nudges & live status", "Shared notes, memories & date planner"],
-          "iconStyle": "heart",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.heart_to_heart"
-          },
-          "iconUrl": "",
-          "screenshots": []
-        },
-        {
+          "id": "medicue",
           "name": "MediCue",
+          "shortName": "MediCue",
           "tagline": "Smart offline medication & pill reminder assistant",
           "description": "Never miss a dose with recurring medication alerts, quick condition templates, and 100% private offline storage with zero logins required.",
-          "highlights": ["Flexible recurring pill & dosage schedules", "100% offline health data—no login required", "One-tap dose logging & history"],
+          "highlights": [
+            "Flexible recurring pill & dosage schedules",
+            "100% offline health data—no login required",
+            "One-tap dose logging & history"
+          ],
           "iconStyle": "medicue",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.medicue"
           },
-          "iconUrl": "",
+          "iconUrl": "https://play-lh.googleusercontent.com/dbEE6i-k-8-c4JXmhK9hBdyYZV4WsCkWd35EjDcwk-dYsVZZaAw4Hx5L8ENCkpFJoHrRsdS6ftfk1M1FCb1qLA=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        },
+        {
+          "id": "hearttoheart",
+          "name": "Heart to Heart",
+          "shortName": "Heart to Heart",
+          "tagline": "End-to-end encrypted emotional connection app for couples",
+          "description": "Private 1-to-1 space for couples and close ones featuring encrypted chat, one-tap emotional gestures, partner battery status, shared notes, and date planners.",
+          "highlights": [
+            "Private 1-to-1 encrypted messaging",
+            "One-tap emotional nudges & live status",
+            "Shared notes, memories & date planner"
+          ],
+          "iconStyle": "heart",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.heart_to_heart"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/ItjMj8K2nJ_APq63K4Sgij2sx0U75nv80t9rStVODfqmq-QM95mZnhSncystnqY6xW6_GTDyfc4leI0ftVWSbg=s256",
           "screenshots": []
+        },
+        {
+          "id": "thirukkural",
+          "name": "திருக்குறள் - The Life Lesson",
+          "shortName": "Thirukkural",
+          "tagline": "1,330 couplets with offline AI semantic search & Tamil audio",
+          "description": "Complete offline Thirukkural companion featuring on-device semantic search for real-life dilemmas, Tamil audio recitation, Mu. Va, Solomon Pappaiah & Kalaignar commentaries, and a Visual Card Studio.",
+          "highlights": [
+            "Offline semantic search across all 1,330 couplets",
+            "Tamil audio recitation & 3 classic commentaries",
+            "Visual Card Studio for sharing quotes"
+          ],
+          "iconStyle": "kural",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.thirukkural"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/it39vLK5pfjPKtgqTt9fx9kVR_-HMoYXRFbBK3PHW1Mxf4rBvls0qKngwWXDNCHPtn0rqgVJNu94f3B-hrvcwQ=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "name": "Everyday Utilities",
+      "blurb": "Handy tools that just work, offline",
+      "apps": [
+        {
+          "id": "trustcam",
+          "name": "Trust Cam - Yaash",
+          "shortName": "Trust Cam",
+          "tagline": "Cryptographically signed field proof-of-work camera",
+          "description": "Tamper-evident camera built for field verification and compliance. Combines 4-layer anti-spoofing with hardware Keystore cryptographic signing so every capture is verifiable offline.",
+          "highlights": [
+            "Hardware Keystore cryptographic signing",
+            "4-layer location & time anti-spoofing",
+            "100% offline verification workflow"
+          ],
+          "iconStyle": "trustcam",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.trustcam"
+          },
+          "iconUrl": "",
+          "screenshots": [],
+          "connectivity": "offline"
+        },
+        {
+          "id": "qrstudio",
+          "name": "QR Studio",
+          "shortName": "QR Studio",
+          "tagline": "Offline custom QR code & 1D barcode generator",
+          "description": "Design high-resolution custom QR codes and standard 1D barcodes offline with custom colors, center logo overlays, and instant batch export.",
+          "highlights": [
+            "Supports QR codes & 1D retail barcodes",
+            "Custom colors & center brand logo overlays",
+            "Batch generation & high-res PNG/SVG export"
+          ],
+          "iconStyle": "qr",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.qrstudio"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphaQCcATWeVwmezs2qa0zW1lhGHW2BEa2AxPaMwgfhGO4n7Rg8BGv7XeCDPAbrWGDYBHCE7YDi-Q0CSME4kVOsbuwODKkz4=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        },
+        {
+          "id": "duomoment",
+          "name": "Duo Moment - Dual Camera",
+          "shortName": "Duo Moment",
+          "tagline": "Record simultaneously with front & back cameras",
+          "description": "Dual-view video recorder for vloggers and creators with Picture-in-Picture, Circular PiP, Split Screen layouts, smart fallback, and watermark-free exports.",
+          "highlights": [
+            "Front + Back simultaneous recording",
+            "Split Screen, PiP & Circular PiP modes",
+            "Watermark-free HD exports"
+          ],
+          "iconStyle": "duocam",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.dual_camera"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/0JNPEn8j-hwvypR9geompbXc-VKfInrFtArESIzqPGf68UUUEU0nT3pxbWZh7Eh79sfuGZAG9fOoDBLLk8Bk5g=s256",
+          "screenshots": []
+        },
+        {
+          "id": "automation",
+          "name": "Phone Automation",
+          "shortName": "Automation",
+          "tagline": "Automate tasks with SMS, Telegram, API, NFC & Schedule triggers",
+          "description": "Build background workflows on Android using time schedules, custom intervals, NFC tags, and location triggers to send Telegram messages, SMS alerts, or call REST APIs.",
+          "highlights": [
+            "Schedule, NFC, Location & Battery triggers",
+            "Telegram bot, SMS & webhook REST API actions",
+            "Runs locally on device without cloud servers"
+          ],
+          "iconStyle": "automation",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.automation"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/ckhh8yJQydAQJTY_iXUNfu4HvhLiCbG-u0vBuwFoIRbF8YrQmDQ0NA0AmzN2weCzYePIXGjwKxBn5wg9btZp=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        },
+        {
+          "id": "nfctools",
+          "name": "Yaash NFC Tools",
+          "shortName": "NFC Tools",
+          "tagline": "Read, write, erase & format NFC tags effortlessly",
+          "description": "Fast, clean utility to inspect NFC tag memory and write text, URLs, contacts, and Wi-Fi credentials with zero data collection.",
+          "highlights": [
+            "Read NDEF records & tag chip specs",
+            "Write URLs, Wi-Fi, vCards & custom text",
+            "Ad-free & privacy-first"
+          ],
+          "iconStyle": "nfc",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.nfc_tools"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/LdYaS3R1fWhGdUf2UzybDogoq7fyAXh49a0-dxf6jH0CzD5s9dMLLCnr2guH778OmfoXp5qyEjzLFdRItYTQ0w=s256",
+          "screenshots": []
+        },
+        {
+          "id": "emicalc",
+          "name": "EMI CalC",
+          "shortName": "EMI Calc",
+          "tagline": "Calculate monthly loan EMIs with zero annoying ads",
+          "description": "Clean financial calculator to estimate monthly loan repayments, total interest payable, and compare loan tenures offline without ads.",
+          "highlights": [
+            "Instant EMI & interest breakdown",
+            "Compare multiple loan tenures side by side",
+            "100% ad-free & offline"
+          ],
+          "iconStyle": "emi",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.emicalc"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/hPTkI0AFhhH2Aj_oy_kZOjUJWTr1iXFadtOm3S6Gizn2tIywiB3HrsDVdRiZFDL6N_2WW-xjjsSShtKynrMuvQ=s256",
+          "screenshots": [],
+          "connectivity": "offline"
         }
       ]
     }
