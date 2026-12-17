@@ -105,7 +105,16 @@ img{display:block}
 .tile .glyph{position:absolute;width:200px;height:200px;right:-46px;bottom:-62px;color:#fff;opacity:.16;transform:rotate(-14deg)}
 .tile .glyph svg{width:100%;height:100%}
 .tile .art .ic{--s:108px;z-index:1;border:2px solid rgba(255,255,255,.45);box-shadow:0 16px 32px -10px rgba(0,0,0,.55)}
-.glass{position:absolute;left:12px;top:12px;z-index:2;font-size:11.5px;font-weight:600;color:#fff;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+.nm{display:flex;align-items:center;gap:8px;min-width:0}
+.nm b{min-width:0}
+.dl{flex:none;display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px 0 6px;border-radius:11px;font-size:12px;font-weight:700;line-height:1;letter-spacing:.1px;color:var(--tint);background:color-mix(in srgb,var(--tint) 14%,transparent);font-variant-numeric:tabular-nums}
+.dl svg{width:13px;height:13px;flex:none}
+[data-form=desktop] .dl{height:24px;font-size:13px;padding:0 9px 0 7px}
+/* on a card the count sits as a quiet tag in the top corner of the art, clear of the centred icon */
+.tile .art .dl.tag{position:absolute;top:12px;right:12px;z-index:2;height:22px;padding:0 8px 0 6px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.tile .art .dl.tag svg{width:12px;height:12px}
+[data-form=desktop] .tile .art .dl.tag{top:14px;right:14px;height:24px;font-size:12.5px}
 .tile .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
 .tile b{display:block;font-size:16.5px;font-weight:600;line-height:1.25}
 [data-os=android] .tile b{font-weight:500}
@@ -439,8 +448,8 @@ function renderHero(featured){
     const l = links(a)[0];
     const t = ICONS[a.iconStyle] || ICONS.automation, shot = listing(a).shots[0];
     return `<button class="tile rp" data-app="${esc(a.id)}" style="--c0:${t[0]};--c1:${t[1]}">
-      <span class="art">${shot ? `<img class="shot" src="${esc(shot)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="glyph">${G(t[2])}</span>${a.badgeText ? `<span class="glass">${esc(a.badgeText)}</span>` : ''}${icon(a)}</span>
-      <span class="info"><span><b>${esc(a.name)}</b>${shortName(a) ? `<span class="sn">${esc(shortName(a))}</span>` : ''}<small>${esc(a.tagline)}</small></span>
+      <span class="art">${shot ? `<img class="shot" src="${esc(shot)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="glyph">${G(t[2])}</span>${icon(a)}${dl(a, 'tag')}</span>
+      <span class="info"><span><span class="nm"><b>${esc(a.name)}</b></span>${shortName(a) ? `<span class="sn">${esc(shortName(a))}</span>` : ''}<small>${esc(a.tagline)}</small></span>
       <span class="ft">${stars(a) || `<span class="rate">${netNote(a)}</span>`}<span class="get">${esc(root.dataset.form === 'desktop' ? 'View' : l.label)}</span></span></span>
     </button>`;
   }).join('');
@@ -466,11 +475,13 @@ function renderChips(order){
 
 /* second line only when it adds something: hidden when every word of the short name is already in the title (EMI CalC / EMI Calc, Duo Moment - Dual Camera / Duo Moment) */
 function words(t){ return String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').filter(Boolean); }
+/* downloads count as a small accent chip beside the name; only apps with badgeText in apps.json */
+function dl(a, cls){ if (!a.badgeText) return ''; const n = a.badgeText.replace(/\s*downloads?/i, '').trim(); return `<span class="dl${cls ? ' ' + cls : ''}" title="${esc(a.badgeText)}" aria-label="${esc(a.badgeText)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${esc(n)}</span>`; }
 function shortName(a){ if (!a.shortName) return ''; const t = new Set(words(a.name)); return words(a.shortName).every(w => t.has(w)) ? '' : a.shortName; }
 function row(a){
   const ls = links(a), l = ls[0], sn = shortName(a);
   return `<div class="row rp" role="button" tabindex="0" data-app="${esc(a.id)}">
-    <span class="hd2">${icon(a)}<span class="tx"><b>${esc(a.name)}</b>${sn ? `<span class="sn">${esc(sn)}</span>` : ''}<small>${esc(l.pc && root.dataset.form !== 'desktop' ? 'Chrome extension for your computer' : a.tagline)}</small></span></span>
+    <span class="hd2">${icon(a)}<span class="tx"><span class="nm"><b>${esc(a.name)}</b>${dl(a)}</span>${sn ? `<span class="sn">${esc(sn)}</span>` : ''}<small>${esc(l.pc && root.dataset.form !== 'desktop' ? 'Chrome extension for your computer' : a.tagline)}</small></span></span>
     <span class="dsc">${esc(a.tagline)}</span>
     ${root.dataset.form === 'desktop' && listing(a).shots.length ? `<span class="thumbs">${listing(a).shots.slice(0, 3).map(u => `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</span>` : ''}
     <span class="stores">${ls.map(x => `<a class="store ${x.k === 'play' ? '' : 'alt'}" href="${esc(x.url)}" target="_blank" rel="noopener" data-open="${esc(a.id)}">${UI[x.k] || ''}${esc(x.label)}</a>`).join('')}</span>

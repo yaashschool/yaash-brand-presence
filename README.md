@@ -16,7 +16,7 @@ https://yaashschool.github.io/yaash-brand-presence/?from=printer&platform=androi
 | Parameter | Values | What it does |
 |---|---|---|
 | `from` | the app's Play package name, e.g. `com.yaash.printer`, or its `id` from apps.json, e.g. `printer` | Hides the calling app, and shows its suite first |
-| `suite` | `business`, `kids`, `wellness`, `utilities` (also `education`, `learning`, `health`, `lifestyle`) | Puts this suite first. Always wins over the suite worked out from `from` |
+| `suite` | `business`, `kids` (shown as Education), `wellness`, `games`, `utilities` (also `education`, `learning`, `game`, `health`, `lifestyle`) | Puts this suite first. Always wins over the suite worked out from `from` |
 | `platform` | `android`, `ios` | Forces the native look. Without it the page detects the phone; wide browsers get the desktop grid |
 | `theme` | `light`, `dark` | Matches the app's theme. Without it the page follows the phone |
 | `back` | `1` | Shows a back button that asks the app to close the screen |
@@ -40,28 +40,36 @@ With `platform=ios` (or on an iPhone) Android-only apps are hidden. Apps with an
 
 Pass the app's Play package name, e.g. `from=com.yaash.printer`. It never changes, while display names often do. The short `id` from apps.json (`from=printer`) works too, and both give the same result, including the install referrer.
 
-| App | `from` id | Play package name |
-|---|---|---|
-| Bluetooth Thermal Printer | `printer` | `com.yaash.printer` |
-| Yaash GPS Camera | `gpscamera` | `com.yaash.gpscamera` |
-| Yaash Biometric Attendance | `attendance` | `com.yaash.biometric_attendance` |
-| Image to PDF Converter | `imagetopdf` | `com.yaash.image_to_pdf` |
-| Academy Management System | `academy` | `com.yaash.academy_management` |
-| Promo - Video Marketing Studio | `promo` | `com.yaash.promo` |
-| Yaash Mart | `mart` | `com.yaash.customer` |
-| Yaash ClarifAI | `clarifai` | none (Chrome extension) |
-| Kids.Logic.init(365) | `kidslogic` | `com.yaash.kids_logic_init` |
-| Logic Gates Game | `logicgates` | `com.yaash.gate_game` |
-| P2P Chess | `p2pchess` | `com.yaash.p2pchess` |
-| MediCue | `medicue` | `com.yaash.medicue` |
-| Heart to Heart | `hearttoheart` | `com.yaash.heart_to_heart` |
-| திருக்குறள் - The Life Lesson | `thirukkural` | `com.yaash.thirukkural` |
-| Trust Cam - Yaash | `trustcam` | `com.yaash.trustcam` |
-| QR Studio | `qrstudio` | `com.yaash.qrstudio` |
-| Duo Moment - Dual Camera | `duomoment` | `com.yaash.dual_camera` |
-| Phone Automation | `automation` | `com.yaash.automation` |
-| Yaash NFC Tools | `nfctools` | `com.yaash.nfc_tools` |
-| EMI CalC | `emicalc` | `com.yaash.emicalc` |
+| App | Suite | `from` id | Play package name |
+|---|---|---|---|
+| Bluetooth Thermal Printer | `business` | `printer` | `com.yaash.printer` |
+| Yaash GPS Camera | `business` | `gpscamera` | `com.yaash.gpscamera` |
+| Yaash Biometric Attendance | `business` | `attendance` | `com.yaash.biometric_attendance` |
+| Image to PDF Converter | `business` | `imagetopdf` | `com.yaash.image_to_pdf` |
+| DPM Scanner | `business` | `dpmscanner` | `com.yaash.partmark` |
+| Academy Management System | `business` | `academy` | `com.yaash.academy_management` |
+| Promo - Video Marketing Studio | `business` | `promo` | `com.yaash.promo` |
+| Yaash Mart | `business` | `mart` | `com.yaash.customer` |
+| Yaash Market | `business` | `market` | none (web app) |
+| Yaash ClarifAI | `business` | `clarifai` | none (Chrome extension) |
+| EDU Reels | `kids` | `edureels` | `com.yaash.bsbreel` |
+| Exam Guide | `kids` | `examguide` | `com.yaash.exam_guide` |
+| Marine Ques | `kids` | `marineques` | `com.yaash.marineques.marine_ques` |
+| Story Book | `kids` | `storybook` | none (web app) |
+| MediCue | `wellness` | `medicue` | `com.yaash.medicue` |
+| திருக்குறள் - The Life Lesson | `wellness` | `thirukkural` | `com.yaash.thirukkural` |
+| Kids.Logic.init(365) | `games` | `kidslogic` | `com.yaash.kids_logic_init` |
+| Logic Gates Game | `games` | `logicgates` | `com.yaash.gate_game` |
+| P2P Chess | `games` | `p2pchess` | `com.yaash.p2pchess` |
+| Naana Neeya - Fast Tap Battle | `games` | `naananeeya` | `com.yaash.naana_neeya` |
+| TopDownShooter 2D | `games` | `topdownshooter` | `com.yaash.fireshooter` |
+| Heart to Heart | `games` | `hearttoheart` | `com.yaash.heart_to_heart` |
+| Trust Cam - Yaash | `utilities` | `trustcam` | `com.yaash.trustcam` |
+| QR Studio | `utilities` | `qrstudio` | `com.yaash.qrstudio` |
+| Duo Moment - Dual Camera | `utilities` | `duomoment` | `com.yaash.dual_camera` |
+| Phone Automation | `utilities` | `automation` | `com.yaash.automation` |
+| Yaash NFC Tools | `utilities` | `nfctools` | `com.yaash.nfc_tools` |
+| EMI CalC | `utilities` | `emicalc` | `com.yaash.emicalc` |
 
 ## Talking to the app (optional)
 

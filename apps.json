@@ -12,11 +12,12 @@
   "suiteAliases": {
     "education": "kids",
     "learning": "kids",
-    "games": "kids",
+    "games": "games",
     "lifestyle": "wellness",
     "health": "wellness",
     "productivity": "business",
-    "tools": "utilities"
+    "tools": "utilities",
+    "game": "games"
   },
   "suites": [
     {
@@ -86,6 +87,7 @@
         },
         {
           "id": "imagetopdf",
+          "badgeText": "10K+ Downloads",
           "name": "Image to PDF Converter",
           "shortName": "Image to PDF",
           "tagline": "Convert images to PDF, compress, reorder & share offline",
@@ -102,6 +104,24 @@
             "appStore": "https://apps.apple.com/in/app/image-to-pdf-converter-yaash/id6818979798"
           },
           "iconUrl": "https://play-lh.googleusercontent.com/TA8sn6L5a9TYsP2CK00UprzdWDqi0DxoX2C1YRkPLYVrokrGtk7vvRE9dQQ8pTpVia7V832qASANLns_XnhjMQ=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        },
+        {
+          "id": "dpmscanner",
+          "name": "DPM Scanner",
+          "tagline": "Offline DPM & DataMatrix scanner for machine shops",
+          "description": "Reads hard-to-see Direct Part Marking, DataMatrix, barcodes and text on metal, laser-etched, dot-peen and curved parts. Verify results side by side, keep a checksum audit vault and export CSV, DXF or G-code, all on the device.",
+          "highlights": [
+            "Reads dot-peen, laser & curved markings",
+            "QC sign-off with side-by-side verify",
+            "Export CSV, DXF & G-code"
+          ],
+          "iconStyle": "qr",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.partmark"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphYFcVnfFukLEwIkIPwvhBus1OrhEfAAZmH1qwIQVdcGJzfBQbg3AzaE7X5ly7TJ92ctmjBsB4vj08-vGZySF64auKemJ8EV=s256",
           "screenshots": [],
           "connectivity": "offline"
         },
@@ -138,7 +158,7 @@
           "iconStyle": "promo",
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.promo",
-            "web": "https://yaash.co.in"
+            "web": "https://promo.yaash.co.in/"
           },
           "iconUrl": "https://play-lh.googleusercontent.com/ozHwsZ46edUiPPxy-1eYtCqiyi_9oBivvNqnfB5128NLCr4wGt3cpxw50AmtWGNMY8XJ4mXb-aYJ_cWyczi3bQ=s256",
           "screenshots": []
@@ -163,6 +183,23 @@
           "screenshots": []
         },
         {
+          "id": "market",
+          "name": "Yaash Market",
+          "tagline": "Live stock monitoring with indicators & alerts",
+          "description": "A web platform that tracks stocks in real time, with automated indicators and instant notifications so you can follow market moves as they happen.",
+          "highlights": [
+            "Live stock data",
+            "Automated indicators",
+            "Instant notifications"
+          ],
+          "iconStyle": "emi",
+          "platforms": {
+            "web": "https://market.yaash.co.in/"
+          },
+          "iconUrl": "assets/icons/market.jpg",
+          "screenshots": []
+        },
+        {
           "id": "clarifai",
           "name": "Yaash ClarifAI",
           "shortName": "ClarifAI",
@@ -184,8 +221,128 @@
     },
     {
       "id": "kids",
-      "name": "Kids & Learning",
-      "blurb": "Screen time that teaches something",
+      "name": "Education",
+      "blurb": "Learn and prepare, a little every day",
+      "apps": [
+        {
+          "id": "edureels",
+          "name": "EDU Reels",
+          "tagline": "Bite-sized MCQ reels to learn anytime",
+          "description": "Short, interactive multiple-choice lessons in a reels format, across a wide range of topics for beginners through advanced learners.",
+          "highlights": [
+            "Quiz lessons in short reels",
+            "Wide range of topics",
+            "Beginner to advanced"
+          ],
+          "iconStyle": "promo",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.bsbreel"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/-x2_fCAB8aIMWH42CHVbA2rwpMjj9WLgsmlPLqBhbbqbm7PkKNr5tL0r9BOjEZpwhuJs1s3mLatzCZHqPf6JAOY=s256",
+          "screenshots": []
+        },
+        {
+          "id": "examguide",
+          "name": "Exam Guide",
+          "tagline": "Subject-wise practice for competitive exams",
+          "description": "Step-by-step exam preparation: pick a subject, open its topics and answer practice questions in the app, with content updated daily. Sign in with Google to start.",
+          "highlights": [
+            "Subjects, topics & practice questions",
+            "Content updated daily",
+            "Built for group competitive exams"
+          ],
+          "iconStyle": "academy",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.exam_guide"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/6ucGRgJPyYNAkdfsm6k87N8D23vMvx4o2hesY8InqbtdqJcGNm25XL_AAEvj5XpOEls7-AZb1uDHSFEWwft2=s256",
+          "screenshots": []
+        },
+        {
+          "id": "marineques",
+          "name": "Marine Ques",
+          "tagline": "Mock tests for marine entrance & exit exams",
+          "description": "Mock-test practice for marine students and professionals preparing for IMU CET and the DGS exit exam, kept in line with current exam patterns, with quick results after every test.",
+          "highlights": [
+            "Mock tests on current exam patterns",
+            "Practice anytime, on any device",
+            "Quick results after each test"
+          ],
+          "iconStyle": "gps",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.marineques.marine_ques"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/Ql1YUGBa9q07fEMPR1NW0Lu3ofTTTtMzVkC0Dd5QM-gZoLsTzlh_yJh7j1r6xmhTjZiYGiOp8QIt8u2tlkYa=s256",
+          "screenshots": []
+        },
+        {
+          "id": "storybook",
+          "name": "Story Book",
+          "tagline": "Illustrated stories with narration for kids",
+          "description": "An immersive digital story platform for children, with visuals, narration and learning elements. Opens in the browser.",
+          "highlights": [
+            "Illustrated stories",
+            "Narration",
+            "Learning elements"
+          ],
+          "iconStyle": "kural",
+          "platforms": {
+            "web": "https://storybook.yaash.co.in/dashboard"
+          },
+          "iconUrl": "assets/icons/storybook.jpg",
+          "screenshots": []
+        }
+      ]
+    },
+    {
+      "id": "wellness",
+      "name": "Health & Wellness",
+      "blurb": "Small daily habits, kept private",
+      "apps": [
+        {
+          "id": "medicue",
+          "name": "MediCue",
+          "shortName": "MediCue",
+          "tagline": "Smart offline medication & pill reminder assistant",
+          "description": "Never miss a dose with recurring medication alerts, quick condition templates, and 100% private offline storage with zero logins required.",
+          "highlights": [
+            "Flexible recurring pill & dosage schedules",
+            "100% offline health data—no login required",
+            "One-tap dose logging & history"
+          ],
+          "iconStyle": "medicue",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.medicue"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/dbEE6i-k-8-c4JXmhK9hBdyYZV4WsCkWd35EjDcwk-dYsVZZaAw4Hx5L8ENCkpFJoHrRsdS6ftfk1M1FCb1qLA=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        },
+        {
+          "id": "thirukkural",
+          "name": "திருக்குறள் - The Life Lesson",
+          "shortName": "Thirukkural",
+          "tagline": "1,330 couplets with offline AI semantic search & Tamil audio",
+          "description": "Complete offline Thirukkural companion featuring on-device semantic search for real-life dilemmas, Tamil audio recitation, Mu. Va, Solomon Pappaiah & Kalaignar commentaries, and a Visual Card Studio.",
+          "highlights": [
+            "Offline semantic search across all 1,330 couplets",
+            "Tamil audio recitation & 3 classic commentaries",
+            "Visual Card Studio for sharing quotes"
+          ],
+          "iconStyle": "kural",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.thirukkural"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/it39vLK5pfjPKtgqTt9fx9kVR_-HMoYXRFbBK3PHW1Mxf4rBvls0qKngwWXDNCHPtn0rqgVJNu94f3B-hrvcwQ=s256",
+          "screenshots": [],
+          "connectivity": "offline"
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "name": "Games",
+      "blurb": "Quick, ad-free fun",
       "apps": [
         {
           "id": "kidslogic",
@@ -243,32 +400,42 @@
           "iconUrl": "https://play-lh.googleusercontent.com/nAamm0YlzapLRY7MG8wvTielmT_reh6M9t0U7vO8S2I3lYfbHkFFNiTWax1j6cs0wU2AuyV12BjtBk566elWwg=s256",
           "screenshots": [],
           "connectivity": "offline"
-        }
-      ]
-    },
-    {
-      "id": "wellness",
-      "name": "Health & Wellness",
-      "blurb": "Small daily habits, kept private",
-      "apps": [
+        },
         {
-          "id": "medicue",
-          "name": "MediCue",
-          "shortName": "MediCue",
-          "tagline": "Smart offline medication & pill reminder assistant",
-          "description": "Never miss a dose with recurring medication alerts, quick condition templates, and 100% private offline storage with zero logins required.",
+          "id": "naananeeya",
+          "name": "Naana Neeya - Fast Tap Battle",
+          "shortName": "Naana Neeya",
+          "tagline": "Two-player tap battle on one phone",
+          "description": "A fast two-player tap game where reflexes decide the winner. Pick a side, tap as fast as you can, and the first to the target score wins.",
           "highlights": [
-            "Flexible recurring pill & dosage schedules",
-            "100% offline health data—no login required",
-            "One-tap dose logging & history"
+            "Two players on the same device",
+            "Fire, water & confetti tap effects",
+            "100% ad-free"
           ],
-          "iconStyle": "medicue",
+          "iconStyle": "heart",
           "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.medicue"
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.naana_neeya"
           },
-          "iconUrl": "https://play-lh.googleusercontent.com/dbEE6i-k-8-c4JXmhK9hBdyYZV4WsCkWd35EjDcwk-dYsVZZaAw4Hx5L8ENCkpFJoHrRsdS6ftfk1M1FCb1qLA=s256",
-          "screenshots": [],
-          "connectivity": "offline"
+          "iconUrl": "https://play-lh.googleusercontent.com/1Iea4RjxHVYbogI6s_2UETBGCEX3fQRt6oa1Zd8A4h97ccki82CO1Oj1wLp9mtCM7Fu58B9sjg9Kl8WedkoS=s256",
+          "screenshots": []
+        },
+        {
+          "id": "topdownshooter",
+          "name": "TopDownShooter 2D",
+          "shortName": "Top Down Shooter",
+          "tagline": "Dodge, shoot and survive waves of enemies",
+          "description": "A fast-paced 2D shooter: fight through waves of enemies across action-packed levels with strong weapons and special attacks while you dodge incoming fire.",
+          "highlights": [
+            "Waves of enemies across levels",
+            "Multiple weapons & special attacks",
+            "Fast dodge-and-shoot action"
+          ],
+          "iconStyle": "chess",
+          "platforms": {
+            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.fireshooter"
+          },
+          "iconUrl": "https://play-lh.googleusercontent.com/iSXVWmvKePict3HuFm05H31y7FQ9ojTzbsFnOQY6Fs0sraGdRU83tkLzWRC5hrozZqoSFLCjAIjTmNMe8zLu=s256",
+          "screenshots": []
         },
         {
           "id": "hearttoheart",
@@ -287,25 +454,6 @@
           },
           "iconUrl": "https://play-lh.googleusercontent.com/ItjMj8K2nJ_APq63K4Sgij2sx0U75nv80t9rStVODfqmq-QM95mZnhSncystnqY6xW6_GTDyfc4leI0ftVWSbg=s256",
           "screenshots": []
-        },
-        {
-          "id": "thirukkural",
-          "name": "திருக்குறள் - The Life Lesson",
-          "shortName": "Thirukkural",
-          "tagline": "1,330 couplets with offline AI semantic search & Tamil audio",
-          "description": "Complete offline Thirukkural companion featuring on-device semantic search for real-life dilemmas, Tamil audio recitation, Mu. Va, Solomon Pappaiah & Kalaignar commentaries, and a Visual Card Studio.",
-          "highlights": [
-            "Offline semantic search across all 1,330 couplets",
-            "Tamil audio recitation & 3 classic commentaries",
-            "Visual Card Studio for sharing quotes"
-          ],
-          "iconStyle": "kural",
-          "platforms": {
-            "playStore": "https://play.google.com/store/apps/details?id=com.yaash.thirukkural"
-          },
-          "iconUrl": "https://play-lh.googleusercontent.com/it39vLK5pfjPKtgqTt9fx9kVR_-HMoYXRFbBK3PHW1Mxf4rBvls0qKngwWXDNCHPtn0rqgVJNu94f3B-hrvcwQ=s256",
-          "screenshots": [],
-          "connectivity": "offline"
         }
       ]
     },
@@ -329,7 +477,7 @@
           "platforms": {
             "playStore": "https://play.google.com/store/apps/details?id=com.yaash.trustcam"
           },
-          "iconUrl": "",
+          "iconUrl": "assets/icons/trustcam.jpg",
           "screenshots": [],
           "connectivity": "offline"
         },
