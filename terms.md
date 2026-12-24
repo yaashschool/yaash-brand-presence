@@ -38,7 +38,7 @@ All app content—including text, images, graphics, and logos—is our intellect
 
 ## 10. Disclaimer of Warranties
 
-All app content—including text, images, graphics, and logos—is our intellectual property. Unauthorized use or reproduction is not allowed.
+The app is provided "as is" and "as available". To the extent the law allows, we make no warranties of any kind, express or implied, including that the app will always be available, secure, error-free or suitable for a particular purpose. Nothing in these Terms removes any rights you have under applicable consumer protection law.
 
 ## 11. Limitation of Liability
 
