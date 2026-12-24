@@ -2,7 +2,7 @@
 
 ## 1. Acceptance of Terms
 
-By downloading, accessing, or using this app, you agree to bebound by these Terms and Conditions. If you do not agree, please refrain from using the app.
+By downloading, accessing, or using this app, you agree to be bound by these Terms and Conditions. If you do not agree, please refrain from using the app.
 
 ## 2. Use of the App
 
