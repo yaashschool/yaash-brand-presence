@@ -1,0 +1,117 @@
+# Privacy Policy
+
+## Introduction
+
+At **YAASH**, we are committed to protecting your privacy and ensuring complete transparency in how your personal information is collected, used, and safeguarded. This Privacy Policy explains what data we collect, why we collect it, and how we keep it secure.
+
+## Information We Collect
+
+- **Personal Information:** such as name, email, phone, address, and payment details.
+- **Children’s Information:** collected only with parental consent; parents can modify or delete anytime.
+- **Usage Data:** App interactions, user activity patterns, feature usage, and analytics for improving overall experience.
+- **Device Information:** Device model, OS, IP address, network details, and performance data.
+
+This list describes our services in general. It does not apply to every app. Where an app has its own section below, that section describes what the app collects and takes precedence over this general list.
+
+## Image to PDF
+
+The general list under “Information We Collect” does not apply to the Image to PDF app. For this app:
+
+- No account or sign-up. We don't ask for your name, email, phone or address.
+- Your photos and PDFs are processed and stored on your device. We don't upload them to our servers.
+- Text recognition (Google ML Kit) runs on your device. ML Kit collects performance data, diagnostic data and product interaction data for analytics. It isn't linked to you and isn't used for tracking.
+- Purchases are handled by the app store. We don't receive your card details.
+- No ads.
+
+## GPS Camera
+
+The general list under “Information We Collect” does not apply to the GPS Camera app. For this app:
+
+- No account or sign-up.
+- Your photos are stamped and saved on your device. We never upload them.
+- To show the address and map, your location is sent to OpenStreetMap Nominatim, Photon (Komoot), and Esri, CARTO or OpenStreetMap map services. They may log it with your IP address under their own policies.
+- No analytics, ads or tracking.
+- Update checks with the App Store use only the app ID.
+
+## Duo Moment
+
+The general list under “Information We Collect” does not apply to the Duo Moment app. For this app:
+
+- No account or sign-up. We don't ask for your name, email, phone or address.
+- The camera and microphone are used only to take your photos and videos.
+- Photos and videos are saved on your device. We never upload them. They leave your device only if you share them.
+- Purchases are handled by the app store. We don't receive your card details.
+- No analytics, ads or tracking.
+- Update checks with the app store use only the app ID.
+
+## Phone Automation
+
+The general list under “Information We Collect” does not apply to the Phone Automation app. For this app:
+
+- No account or sign-up.
+- Your workflows, recipient numbers, message text, settings and run history are stored on your device. We don't upload them to our servers.
+- SMS: the app sends text messages automatically, only when a trigger you set up runs. They go through your mobile carrier, and carrier charges may apply.
+- Contacts: used only so you can pick a recipient.
+- Calendar: event details are read on your device to run calendar triggers. An event title is sent only if you put it in a message.
+- Bluetooth, Wi-Fi, charging and NFC status are used only to run your triggers. The app does not collect your location.
+- Services you connect (such as Telegram, Slack, Discord, WhatsApp, SendGrid, Pushover or your own web address): the content of your workflow is sent to them when it runs, and their privacy policies apply.
+- Backup files you export are saved where you choose.
+- Uninstalling the app deletes its data from your device. Backup files you saved stay until you delete them.
+- No ads or analytics.
+
+Questions: [care@yaash.co.in](mailto:care@yaash.co.in)
+
+## How We Use Your Information
+
+Your information is used to:
+
+- Provide and improve our services
+- Personalize user experience
+- Enhance app performance and security
+- Send updates or marketing content (only with your consent)
+- Process payments and provide support
+
+We never sell your personal data.
+
+## Refund & Cancellation Policy
+
+- Refund requests must be made within the eligible refund period.
+- Approved refunds are processed within 5–7 business days.
+- Digital products or services may have separate refund terms.
+
+## Shipping Policy
+
+- Orders typically deliver within 3–7 business days based on your location.
+- Delays may occur due to unforeseen circumstances, and users will be notified.
+
+## Data Sharing & Disclosure
+
+- Trusted third-party service providers (payments, analytics, hosting, support)
+- Legal authorities when required for compliance or safety
+
+We ensure all partners follow strict confidentiality standards.
+
+## Data Security
+
+We use strong administrative, technical, and physical safeguards to protect your information.
+
+However, no system is entirely risk-free, and we encourage users to stay vigilant.
+
+## Your Rights
+
+As a user, you have the right to:
+
+- Access or correct your personal data
+- Request deletion or restriction
+- Parental control for children's data
+- Opt-out of marketing communications
+
+## Contact Us
+
+If you have questions or concerns, reach us at:
+
+Email: care@yaash.co.in
+
+Phone: +91 94 88 77 0123
+
+Address:A K Periyasami Garden, JJ Nagar, Jakkampatti, Andipatti, Theni, Tamil Nadu, India

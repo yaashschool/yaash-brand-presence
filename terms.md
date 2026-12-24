@@ -1,0 +1,57 @@
+# Terms & Conditions
+
+## 1. Acceptance of Terms
+
+By downloading, accessing, or using this app, you agree to bebound by these Terms and Conditions. If you do not agree, please refrain from using the app.
+
+## 2. Use of the App
+
+You agree to use the app for lawful and authorized purposes only. Any illegal or unauthorized use is strictly prohibited.
+
+## 3. User Accounts
+
+Some features may require creating an account using Firebase Federated Login. You are responsible for securing your credentials and all activities under your account.
+
+## 4. Children’s Use & Parental Consent
+
+Users under 13 must have parental consent. Parents allowing their children to use the app agree to the Terms on their behalf. Safety features and parental controls are provided to ensure age-appropriate usage.
+
+## 5. Privacy & Data Collection
+
+We protect your personal information and use it only for app functionality—such as processing orders and deliveries—in accordance with our Privacy Policy and applicable laws.
+
+## 6. Product Listings
+
+All products are provided by us. While we strive for accuracy, product details may not always be completely error-free. Please review product information carefully before purchasing.
+
+## 7. Payment & Billing
+
+By making a purchase, you agree to pay all charges. We may  refuse or cancel an order if payment details are inaccurate or incomplete.
+
+## 8. Shipping & Returns
+
+Details on shipping, delivery times, and return policies will be shown before purchase. Users must follow the given return procedures.
+
+## 9. Intellectual Property
+
+All app content—including text, images, graphics, and logos—is our intellectual property. Unauthorized use or reproduction is not allowed.
+
+## 10. Disclaimer of Warranties
+
+All app content—including text, images, graphics, and logos—is our intellectual property. Unauthorized use or reproduction is not allowed.
+
+## 11. Limitation of Liability
+
+We are not liable for any indirect, incidental, or consequential damages arising from the use or inability to use the app, even if we were advised of the possibility of such damages.
+
+## 12. Termination
+
+We may suspend or terminate access to the app for violations of these Terms. Where possible, we will notify users in advance.
+
+## 13. Updates & Changes
+
+We may update the app or modify these Terms without prior notice. Continued use of the app signifies acceptance of the updated Terms.
+
+## 14. Governing Law & Dispute Resolution
+
+These Terms are governed by Indian law. Any disputes will be resolved through arbitration under the rules of the Indian Council of Arbitration (ICA).
