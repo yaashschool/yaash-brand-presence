@@ -59,6 +59,18 @@ The general list under “Information We Collect” does not apply to the Phone 
 - Uninstalling the app deletes its data from your device. Backup files you saved stay until you delete them.
 - No ads or analytics.
 
+## Om Wings
+
+Om Wings uses your phone's microphone to hear when you hum. The sound is analysed on your phone, in memory, while the game is open on screen, and is discarded straight away. It is never recorded to a file, stored, or sent to us or anyone else.
+
+The game does not collect personal data. It has no account, no ads and no analytics, and it works without an internet connection. It saves a few numbers on your phone: the longest Om, the longest Om today with its date, the last three tries, the length of the next Om, that you have seen the introduction, and your reminder times if you set any. Depending on your phone's settings, your phone's own backup may include it. Uninstalling the game removes it from the phone.
+
+If you turn on the practice reminder, your phone's own timer shows it. It is off until you turn it on, and nothing is sent to us or anyone else.
+
+If you choose to share your result, the picture and message go only to the app you pick.
+
+You can turn off microphone access at any time in your phone's settings. The game needs it to be played.
+
 Questions: [care@yaash.co.in](mailto:care@yaash.co.in)
 
 ## How We Use Your Information
