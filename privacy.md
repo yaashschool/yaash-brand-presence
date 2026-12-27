@@ -73,6 +73,18 @@ You can turn off microphone access at any time in your phone's settings. The gam
 
 Questions: [care@yaash.co.in](mailto:care@yaash.co.in)
 
+## Bluetooth Printer
+
+You don’t need an account. Your files, receipts and logos are processed on your phone and sent only to your printer. We never receive them.
+
+To find out which printers and prints fail, the app sends usage counts through Google Analytics for Firebase. They cover whether a print worked or why it failed, the printer’s model, the kind of file, the paper size, your answer to “Did it print?”, and whether the premium offer and plans were seen, tapped or bought. They never include your name, your files or their names, what you print, or your printer’s Bluetooth name or address.
+
+With these counts Google also receives a random ID for this installation of the app, your app version, phone model, Android version and language, your approximate location (worked out from your internet address), and purchases made in the app through Google Play. The app does not use your advertising ID, and we do not use this data for ads or sell it.
+
+Google processes this data for us, and may do so in other countries. Detailed data is kept for 2 months and then removed in Google’s next monthly deletion. Totals that don’t identify an installation may be kept longer.
+
+You can switch this off at any time under Settings > Share usage counts. The random ID is then reset and nothing more is counted. In the EU, the EEA, the UK and Switzerland it stays off unless you switch it on. If you contact us on WhatsApp or by email, we receive what you send us. Questions: [support@yaash.co.in](mailto:support@yaash.co.in).
+
 ## How We Use Your Information
 
 Your information is used to:
