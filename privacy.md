@@ -97,6 +97,16 @@ This section covers the GST VAT Calculator & Invoice app (Yaash GST & VAT). The 
 - No ads or tracking.
 - Questions: [support@yaash.co.in](mailto:support@yaash.co.in)
 
+## TV Remote
+
+This section covers the TV Remote - Yaash app for Android and iPhone. The general list under “Information We Collect” does not apply to it. For this app:
+
+- No account or sign-up. We don't ask for your name, email, phone or address.
+- The app uses your Wi-Fi network to find your TV and connect to it. Button presses and the text you type go from your phone straight to your TV. We never receive them.
+- The pairing key and your TV's name and network address are saved on your phone, so that you pair only once. We don't receive them.
+- No analytics, ads or tracking.
+- Questions: [support@yaash.co.in](mailto:support@yaash.co.in)
+
 ## How We Use Your Information
 
 Your information is used to:
