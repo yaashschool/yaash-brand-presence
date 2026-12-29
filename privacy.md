@@ -48,16 +48,28 @@ The general list under “Information We Collect” does not apply to the Duo Mo
 
 The general list under “Information We Collect” does not apply to the Phone Automation app. For this app:
 
-- No account or sign-up.
-- Your workflows, recipient numbers, message text, settings and run history are stored on your device. We don't upload them to our servers.
-- SMS: the app sends text messages automatically, only when a trigger you set up runs. They go through your mobile carrier, and carrier charges may apply.
-- Contacts: used only so you can pick a recipient.
-- Calendar: event details are read on your device to run calendar triggers. An event title is sent only if you put it in a message.
-- Bluetooth, Wi-Fi, charging and NFC status are used only to run your triggers. The app does not collect your location.
-- Services you connect (such as Telegram, Slack, Discord, WhatsApp, SendGrid, Pushover or your own web address): the content of your workflow is sent to them when it runs, and their privacy policies apply.
-- Backup files you export are saved where you choose.
-- Uninstalling the app deletes its data from your device. Backup files you saved stay until you delete them.
-- No ads or analytics.
+**What the app stores.** Your automations, phone numbers, contact names, messages, templates, connection details and run history are stored on your phone. There is no account, and we do not receive this data. The app has no ads or analytics.
+
+**How connection details are protected.** Tokens, keys, webhook addresses, and API addresses, headers and bodies are encrypted on your phone with a key protected by the Android Keystore.
+
+**What is sent, and to whom.** Data leaves your phone only when an automation or test you set up runs. Text messages go through your mobile carrier. If you connect Telegram, Slack, Discord, WhatsApp, Pushover, an email service or your own web address, the content you chose is sent to that service. A condition that checks a web address contacts that address. Each service's own privacy policy applies.
+
+**What the app uses on your phone.**
+
+- SMS: to send the messages you set up, including when the app is closed.
+- Contacts: only the contact you pick.
+- Calendar: event titles and times, read-only, to start calendar automations. If you add event details to a message, they are sent with it.
+- Bluetooth, Wi-Fi, NFC and charging status: to start automations.
+- Installed apps: the list is shown on your phone so you can choose an app for "Open app". It is not sent to us.
+- Phone actions, such as reminders or opening an app: only the ones you add.
+
+**Backup files.** You can export your automations to a file and save it where you choose. The file leaves out phone numbers, contact names, messages, web addresses, headers, bodies, tokens and keys. You enter these again after importing, and an automation cannot run until you do. Files exported from older versions may still contain these details, so keep them safe or delete them.
+
+**Android backup.** If Android backup is on, it includes only the app's rating-prompt settings. It does not include your automations, contacts, messages or keys.
+
+**Deleting your data.** You can delete automations and clear run history in the app. Uninstalling the app removes its data from your phone. Backup files you saved elsewhere stay until you delete them.
+
+**Contact:** [care@yaash.co.in](mailto:care@yaash.co.in)
 
 ## Om Wings
 
