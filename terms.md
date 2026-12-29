@@ -55,3 +55,12 @@ We may update the app or modify these Terms without prior notice. Continued use 
 ## 14. Governing Law & Dispute Resolution
 
 These Terms are governed by Indian law. Any disputes will be resolved through arbitration under the rules of the Indian Council of Arbitration (ICA).
+
+## 15. GST VAT Calculator & Invoice
+
+This section applies only to the GST VAT Calculator & Invoice app (Yaash GST & VAT).
+
+- Sections 3 (User Accounts), 6 (Product Listings) and 8 (Shipping & Returns) do not apply to this app.
+- Premium is a monthly or yearly subscription. The price is shown before you pay. It renews automatically until you cancel.
+- Cancel at any time in your app store account. Premium stays on until the end of the time you paid for. Refunds are handled by the app store under its rules.
+- The app is a calculation aid, not tax advice. Check rates and invoices with the official source or your accountant.

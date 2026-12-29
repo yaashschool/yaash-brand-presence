@@ -85,6 +85,18 @@ Google processes this data for us, and may do so in other countries. Detailed da
 
 You can switch this off at any time under Settings > Share usage counts. The random ID is then reset and nothing more is counted. In the EU, the EEA, the UK and Switzerland it stays off unless you switch it on. If you contact us on WhatsApp or by email, we receive what you send us. Questions: [support@yaash.co.in](mailto:support@yaash.co.in).
 
+## GST VAT Calculator & Invoice
+
+This section covers the GST VAT Calculator & Invoice app (Yaash GST & VAT). The general list under “Information We Collect” does not apply to it. For this app:
+
+- No account or sign-up. We don't ask for your name, email, phone or address.
+- The amounts, business details and customer details you type are used on your phone to make the calculation or invoice. We don't receive them. They leave your phone only if you save or share an invoice.
+- The app keeps a count of the free invoices you have made on your phone. Deleting the app deletes it.
+- To deliver fixes, the app contacts Shorebird, our update service. It sends a random number made for this installation, the app version, the type of phone system and processor, and whether an update worked or why it failed. Shorebird keeps these records to count installations. The random number is not linked to you and changes if you reinstall the app. As with any internet request, Shorebird's servers see your internet address; Shorebird says its server logs are kept for 30 days.
+- Purchases and refunds are handled by the app store. We don't receive your card details. The refund and shipping sections below do not apply to this app.
+- No ads or tracking.
+- Questions: [support@yaash.co.in](mailto:support@yaash.co.in)
+
 ## How We Use Your Information
 
 Your information is used to:
