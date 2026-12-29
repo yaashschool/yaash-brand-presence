@@ -52,7 +52,7 @@ The general list under “Information We Collect” does not apply to the Phone 
 
 **How connection details are protected.** Tokens, keys, webhook addresses, and API addresses, headers and bodies are encrypted on your phone with a key protected by the Android Keystore.
 
-**What is sent, and to whom.** Data leaves your phone only when an automation or test you set up runs. Text messages go through your mobile carrier. If you connect Telegram, Slack, Discord, WhatsApp, Pushover, an email service or your own web address, the content you chose is sent to that service. A condition that checks a web address contacts that address. Each service's own privacy policy applies.
+**What is sent, and to whom.** Data leaves your phone only when an automation or test you set up runs. Text messages go through your mobile carrier. If you connect Telegram, Slack, Discord, WhatsApp, Pushover, an email service or your own web address, the content you chose is sent to that service. A condition that checks a web address contacts that address. Each service's own privacy policy applies. The app also contacts Google Play to check for updates and to show the rating prompt.
 
 **What the app uses on your phone.**
 
@@ -65,7 +65,7 @@ The general list under “Information We Collect” does not apply to the Phone 
 
 **Backup files.** You can export your automations to a file and save it where you choose. The file leaves out phone numbers, contact names, messages, web addresses, headers, bodies, tokens and keys. You enter these again after importing, and an automation cannot run until you do. Files exported from older versions may still contain these details, so keep them safe or delete them.
 
-**Android backup.** If Android backup is on, it includes only the app's rating-prompt settings. It does not include your automations, contacts, messages or keys.
+**Android backup.** If Android backup is on, it includes only the app's theme and rating-prompt settings. It does not include your automations, contacts, messages or keys.
 
 **Deleting your data.** You can delete automations and clear run history in the app. Uninstalling the app removes its data from your phone. Backup files you saved elsewhere stay until you delete them.
 
