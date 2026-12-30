@@ -119,6 +119,19 @@ This section covers the TV Remote - Yaash app for Android and iPhone. The genera
 - No analytics, ads or tracking.
 - Questions: [support@yaash.co.in](mailto:support@yaash.co.in)
 
+## OffVox
+
+This section covers OffVox, the offline voice-typing keyboard for Android. The general list under “Information We Collect” does not apply to it. For this app:
+
+- No account or sign-up. We don't ask for your name, email, phone or address.
+- The microphone records only after you tap the mic button, and stops when you tap again or close the keyboard. Speech is turned into text on your phone. The audio is held in memory, never saved to a file, and never sent to us or anyone else.
+- The text goes into the box you are typing in. To add spacing, delete, undo or clear, the keyboard reads the text around your cursor. Recent changes, including deleted text, are held in memory for Undo while the keyboard is running. They are not saved to storage or sent anywhere.
+- Your settings and custom word replacements are saved on your phone. Cloud backup is off, but a phone-to-phone transfer may copy them to a new phone. Uninstalling the app removes them.
+- The internet is used only when you choose to download a language pack. The files come from Hugging Face and its download servers, which see your internet (IP) address and the app's name and version, under their own policies. No audio or text is sent. You can also add language packs from a file, without the internet.
+- No analytics, ads or tracking.
+- You can turn off microphone access at any time in your phone's settings. Voice typing needs it.
+- Questions: [support@yaash.co.in](mailto:support@yaash.co.in)
+
 ## How We Use Your Information
 
 Your information is used to:
