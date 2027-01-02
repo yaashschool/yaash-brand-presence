@@ -64,3 +64,16 @@ This section applies only to the GST VAT Calculator & Invoice app (Yaash GST & V
 - Premium is a monthly or yearly subscription. The price is shown before you pay. It renews automatically until you cancel.
 - Cancel at any time in your app store account. Premium stays on until the end of the time you paid for. Refunds are handled by the app store under its rules.
 - The app is a calculation aid, not tax advice. Check rates and invoices with the official source or your accountant.
+
+## 16. Bluetooth Printer
+
+This section applies only to the Bluetooth Printer app for Android and iPhone (on the App Store: Bluetooth Receipt Printer POS).
+
+- Sections 3 (User Accounts), 6 (Product Listings) and 8 (Shipping & Returns) do not apply to this app.
+- The app is free to use, with a limit on prints per day. Premium removes the limit and lets you print your own logo.
+- Premium is sold as a monthly or yearly subscription, or as a one-time Lifetime purchase. The price is shown before you pay.
+- Monthly and yearly plans renew automatically until you cancel. Cancel in your Google Play or Apple account at least 24 hours before the renewal date. Premium stays on until the end of the time you paid for.
+- Lifetime is paid once and does not renew. It does not cancel a monthly or yearly plan you already have, so cancel that plan yourself.
+- Premium belongs to the store account that bought it. Use Restore Purchases to get it back on another phone with the same account. A purchase on Google Play does not carry over to iPhone, or the other way round.
+- Payments and refunds are handled by Google Play or Apple under their rules.
+- Check that your printer works with the app before you buy Premium. The iPhone app works only with printers that support Bluetooth Low Energy (BLE).
